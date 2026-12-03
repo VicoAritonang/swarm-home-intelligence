@@ -16,10 +16,10 @@ reports/raw/train/**/hydra/
 offline/
 /homeswarm-offline*.zip
 
-# TowerSwarm: regenerable training telemetry (scripts/tower/collect_telemetry.py). Kept in git because export_lab.py
-# (last step of every Lab preset) reads them: tower_telemetry_test_iid.npz (CrowdCast example), fdd_test_probs.npz
-# (FDD tickets; also run_ops_value.py)
-data/processed/tower_telemetry_train.npz
+# TowerSwarm: regenerable telemetry / FDD probabilities (scripts/tower/collect_telemetry.py, train_fdd.py), 6-12 MB each.
+# Without them export_lab.py keeps the FDD tickets / CrowdCast example already in lab/data/lab.json
+data/processed/tower_telemetry_*.npz
+data/processed/fdd_test_probs.npz
 reports/raw/tower/*.out
 # Lab job-runner state + logs are per machine (lab/jobs.py)
 reports/raw/tower/jobs/

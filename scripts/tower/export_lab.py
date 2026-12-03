@@ -264,6 +264,13 @@ def main() -> None:
         "robust": json.loads((RAW / "et6_et7.json").read_text()) if (RAW / "et6_et7.json").exists() else None,
         "catalog": [{"loc": a, "device": b, "role": c, "proto": d, "proposed": e} for a, b, c, d, e in CATALOG],
     }
+    # fdd_test_probs.npz / tower_telemetry_test_iid.npz are large and not in git: keep the last export's panels
+    # (a fresh clone has them in lab.json) instead of blanking them
+    prev = json.loads((OUT / "lab.json").read_text(encoding="utf-8")) if (OUT / "lab.json").exists() else {}
+    if not lab["fdd"]["tickets"]:
+        lab["fdd"]["tickets"] = prev.get("fdd", {}).get("tickets", [])
+    if lab["crowdcast"]["example"] is None:
+        lab["crowdcast"]["example"] = prev.get("crowdcast", {}).get("example")
     (OUT / "lab.json").write_text(json.dumps(lab, ensure_ascii=False))
     (OUT / "episodes.json").write_text(json.dumps(ep))
     print("wrote", OUT, {f.name: f.stat().st_size // 1024 for f in OUT.glob("*.json")}, "KB")
