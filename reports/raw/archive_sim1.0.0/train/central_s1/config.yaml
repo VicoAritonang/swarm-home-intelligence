@@ -1,0 +1,27 @@
+agent:
+  variant: central
+  lr: 0.0005
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip: 0.2
+  epochs: 4
+  minibatches: 4
+  ent_start: 0.01
+  ent_end: 0.001
+  vf_coef: 1.0
+  max_grad_norm: 0.5
+  hidden:
+  - 256
+  - 256
+seed: 1
+out_dir: reports/raw/train/${agent.variant}_s${seed}
+budget:
+  total_agent_steps: 8000000
+  n_envs: 32
+  rollout: 128
+  train_days: 2
+eval:
+  every: 25
+  houses: 16
+  days: 2
+house_overrides: {}
