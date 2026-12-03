@@ -1,0 +1,260 @@
+{
+ "impact": {
+  "filter_clog": {
+   "rp_per_fault_day_mean": 276.0486145019531,
+   "rp_per_fault_day_ci": [
+    -229.09999084472656,
+    963.324951171875
+   ],
+   "energy_rp_per_fault_day": 411.7916564941406,
+   "dissat_ph_per_fault_day": -0.022630905732512474
+  },
+  "refrigerant_leak": {
+   "rp_per_fault_day_mean": 2585.944580078125,
+   "rp_per_fault_day_ci": [
+    307.3666687011719,
+    5985.908203125
+   ],
+   "energy_rp_per_fault_day": 2794.34375,
+   "dissat_ph_per_fault_day": -0.034735362976789474
+  },
+  "sensor_drift": {
+   "rp_per_fault_day_mean": 2233.34716796875,
+   "rp_per_fault_day_ci": [
+    935.0083618164062,
+    3547.625
+   ],
+   "energy_rp_per_fault_day": 2382.62158203125,
+   "dissat_ph_per_fault_day": -0.024889202788472176
+  },
+  "damper_stuck": {
+   "rp_per_fault_day_mean": 31351.146484375,
+   "rp_per_fault_day_ci": [
+    -1.5,
+    100772.3671875
+   ],
+   "energy_rp_per_fault_day": -488.1180725097656,
+   "dissat_ph_per_fault_day": 0.1110975444316864
+  },
+  "lamp_failure": {
+   "rp_per_fault_day_mean": -1107.4237060546875,
+   "rp_per_fault_day_ci": [
+    -5640.35009765625,
+    2545.916748046875
+   ],
+   "energy_rp_per_fault_day": -3957.802490234375,
+   "dissat_ph_per_fault_day": -0.013494279235601425
+  }
+ },
+ "public_zones": 52,
+ "assumptions": {
+  "reactive_days": {
+   "filter_clog": 5.0,
+   "refrigerant_leak": 5.0,
+   "sensor_drift": 15.0,
+   "damper_stuck": 15.0,
+   "lamp_failure": 1.0
+  },
+  "response_h": 8.0,
+  "false_alarm_rp": {
+   "remote_check": 25000.0,
+   "site_visit": 100000.0
+  },
+  "incidence": {
+   "filter_clog": 2.0,
+   "refrigerant_leak": 0.2,
+   "sensor_drift": 0.3,
+   "damper_stuck": 0.2,
+   "lamp_failure": 0.5
+  }
+ },
+ "scenarios": {
+  "remote_check": {
+   "false_alarm_rp": 25000.0,
+   "tau": 0.99,
+   "k": 96,
+   "false_alarms_per_zone_day": 0.0,
+   "detection_rate": 0.44274809160305345,
+   "value": {
+    "filter_clog": {
+     "n": 29,
+     "detection_rate": 0.13793103448275862,
+     "delay_h_median": 27.375,
+     "reactive_days": 5.0,
+     "days_saved": 3.526041666666667,
+     "rp_per_instance": 134.25640231165394,
+     "incidence_per_zone_year": 2.0,
+     "rp_per_year": 13962.66584041201
+    },
+    "refrigerant_leak": {
+     "n": 17,
+     "detection_rate": 0.11764705882352941,
+     "delay_h_median": 26.208333333333332,
+     "reactive_days": 5.0,
+     "days_saved": 3.5746527777777777,
+     "rp_per_instance": 1087.5122325124303,
+     "incidence_per_zone_year": 0.2,
+     "rp_per_year": 11310.127218129275
+    },
+    "sensor_drift": {
+     "n": 28,
+     "detection_rate": 0.7857142857142857,
+     "delay_h_median": 9.5,
+     "reactive_days": 15.0,
+     "days_saved": 14.270833333333334,
+     "rp_per_instance": 25042.069807506745,
+     "incidence_per_zone_year": 0.3,
+     "rp_per_year": 390656.2889971052
+    },
+    "damper_stuck": {
+     "n": 23,
+     "detection_rate": 0.0,
+     "delay_h_median": null,
+     "reactive_days": 15.0,
+     "days_saved": 14.666666666666666,
+     "rp_per_instance": 0.0,
+     "incidence_per_zone_year": 0.2,
+     "rp_per_year": 0.0
+    },
+    "lamp_failure": {
+     "n": 34,
+     "detection_rate": 0.8823529411764706,
+     "delay_h_median": 8.833333333333334,
+     "reactive_days": 1.0,
+     "days_saved": 0.29861111111111105,
+     "rp_per_instance": 0.0,
+     "incidence_per_zone_year": 0.5,
+     "rp_per_year": 0.0
+    }
+   },
+   "gross_rp_per_year": 415929.08205564646,
+   "false_alarm_rp_per_year": 0.0,
+   "net_rp_per_year": 415929.08205564646
+  },
+  "site_visit": {
+   "false_alarm_rp": 100000.0,
+   "tau": 0.99,
+   "k": 96,
+   "false_alarms_per_zone_day": 0.0,
+   "detection_rate": 0.44274809160305345,
+   "value": {
+    "filter_clog": {
+     "n": 29,
+     "detection_rate": 0.13793103448275862,
+     "delay_h_median": 27.375,
+     "reactive_days": 5.0,
+     "days_saved": 3.526041666666667,
+     "rp_per_instance": 134.25640231165394,
+     "incidence_per_zone_year": 2.0,
+     "rp_per_year": 13962.66584041201
+    },
+    "refrigerant_leak": {
+     "n": 17,
+     "detection_rate": 0.11764705882352941,
+     "delay_h_median": 26.208333333333332,
+     "reactive_days": 5.0,
+     "days_saved": 3.5746527777777777,
+     "rp_per_instance": 1087.5122325124303,
+     "incidence_per_zone_year": 0.2,
+     "rp_per_year": 11310.127218129275
+    },
+    "sensor_drift": {
+     "n": 28,
+     "detection_rate": 0.7857142857142857,
+     "delay_h_median": 9.5,
+     "reactive_days": 15.0,
+     "days_saved": 14.270833333333334,
+     "rp_per_instance": 25042.069807506745,
+     "incidence_per_zone_year": 0.3,
+     "rp_per_year": 390656.2889971052
+    },
+    "damper_stuck": {
+     "n": 23,
+     "detection_rate": 0.0,
+     "delay_h_median": null,
+     "reactive_days": 15.0,
+     "days_saved": 14.666666666666666,
+     "rp_per_instance": 0.0,
+     "incidence_per_zone_year": 0.2,
+     "rp_per_year": 0.0
+    },
+    "lamp_failure": {
+     "n": 34,
+     "detection_rate": 0.8823529411764706,
+     "delay_h_median": 8.833333333333334,
+     "reactive_days": 1.0,
+     "days_saved": 0.29861111111111105,
+     "rp_per_instance": 0.0,
+     "incidence_per_zone_year": 0.5,
+     "rp_per_year": 0.0
+    }
+   },
+   "gross_rp_per_year": 415929.08205564646,
+   "false_alarm_rp_per_year": 0.0,
+   "net_rp_per_year": 415929.08205564646
+  }
+ },
+ "et3_operating_point": {
+  "tau": 0.8,
+  "k": 24,
+  "false_alarms_per_zone_day": 0.08277813122684861,
+  "gross_rp_per_year": 845642.0799985654,
+  "false_alarm_rp_per_year": 157112893.06855866,
+  "net_rp_per_year": -156267250.9885601
+ },
+ "value": {
+  "filter_clog": {
+   "n": 29,
+   "detection_rate": 0.13793103448275862,
+   "delay_h_median": 27.375,
+   "reactive_days": 5.0,
+   "days_saved": 3.526041666666667,
+   "rp_per_instance": 134.25640231165394,
+   "incidence_per_zone_year": 2.0,
+   "rp_per_year": 13962.66584041201
+  },
+  "refrigerant_leak": {
+   "n": 17,
+   "detection_rate": 0.11764705882352941,
+   "delay_h_median": 26.208333333333332,
+   "reactive_days": 5.0,
+   "days_saved": 3.5746527777777777,
+   "rp_per_instance": 1087.5122325124303,
+   "incidence_per_zone_year": 0.2,
+   "rp_per_year": 11310.127218129275
+  },
+  "sensor_drift": {
+   "n": 28,
+   "detection_rate": 0.7857142857142857,
+   "delay_h_median": 9.5,
+   "reactive_days": 15.0,
+   "days_saved": 14.270833333333334,
+   "rp_per_instance": 25042.069807506745,
+   "incidence_per_zone_year": 0.3,
+   "rp_per_year": 390656.2889971052
+  },
+  "damper_stuck": {
+   "n": 23,
+   "detection_rate": 0.0,
+   "delay_h_median": null,
+   "reactive_days": 15.0,
+   "days_saved": 14.666666666666666,
+   "rp_per_instance": 0.0,
+   "incidence_per_zone_year": 0.2,
+   "rp_per_year": 0.0
+  },
+  "lamp_failure": {
+   "n": 34,
+   "detection_rate": 0.8823529411764706,
+   "delay_h_median": 8.833333333333334,
+   "reactive_days": 1.0,
+   "days_saved": 0.29861111111111105,
+   "rp_per_instance": 0.0,
+   "incidence_per_zone_year": 0.5,
+   "rp_per_year": 0.0
+  }
+ },
+ "gross_rp_per_year": 415929.08205564646,
+ "false_alarm_rp_per_year": 0.0,
+ "net_rp_per_year": 415929.08205564646
+}

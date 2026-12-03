@@ -1,0 +1,22 @@
+{
+ "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+ "backend": "cpu",
+ "throughput": [
+  {
+   "buildings": 8,
+   "building_steps_s": 3135.0614432925477,
+   "agent_steps_s": 317424.9711333704,
+   "agents_per_building": 101.25
+  },
+  {
+   "buildings": 32,
+   "building_steps_s": 1991.044617663984,
+   "agent_steps_s": 190704.74228562845,
+   "agents_per_building": 95.78125
+  }
+ ],
+ "tests": {
+  "returncode": 0,
+  "summary": "11 passed in 55.76s"
+ }
+}

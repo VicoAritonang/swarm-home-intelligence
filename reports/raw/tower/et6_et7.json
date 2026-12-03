@@ -1,0 +1,93 @@
+{
+ "ckpt": "reports/raw/tower/train/mfmappo_s0/best.npz",
+ "buildings": 16,
+ "days": 3,
+ "et6": {
+  "nominal": {
+   "monetised_rel_ref": [
+    0.9016819596290588,
+    0.8917840987443924,
+    0.9100675344467163
+   ],
+   "degradation_vs_nominal_pct": 0.0,
+   "cost_day": 3432229.25,
+   "dissat_ph_day": 836.7288818359375
+  },
+  "floor_peer_down_1d": {
+   "monetised_rel_ref": [
+    0.9050896763801575,
+    0.8953197628259659,
+    0.9136352956295013
+   ],
+   "degradation_vs_nominal_pct": 0.39168596267700195,
+   "cost_day": 3435714.5,
+   "dissat_ph_day": 836.7252807617188
+  },
+  "core_peer_down_1d": {
+   "monetised_rel_ref": [
+    0.9168896675109863,
+    0.9100575417280197,
+    0.9209773734211921
+   ],
+   "degradation_vs_nominal_pct": 1.62278413772583,
+   "cost_day": 3491347.0,
+   "dissat_ph_day": 835.6412963867188
+  },
+  "map_loss_30pct": {
+   "monetised_rel_ref": [
+    0.9015436172485352,
+    0.8918731972575188,
+    0.9099944502115249
+   ],
+   "degradation_vs_nominal_pct": -0.00514984130859375,
+   "cost_day": 3432311.0,
+   "dissat_ph_day": 836.634521484375
+  }
+ },
+ "et7": {
+  "public": {
+   "monetised_rel_ref": [
+    0.9461370706558228,
+    0.9370449021458626,
+    0.9537315547466279
+   ],
+   "saving_rp_day_vs_ref": 510506.84375,
+   "cost_day": 3320499.25,
+   "dissat_ph_day": 848.404052734375,
+   "peak_kw": 396.5133056640625
+  },
+  "units": {
+   "monetised_rel_ref": [
+    0.9697632789611816,
+    0.9682391166687012,
+    0.9719112455844879
+   ],
+   "saving_rp_day_vs_ref": 290128.53125,
+   "cost_day": 3788373.0,
+   "dissat_ph_day": 821.544921875,
+   "peak_kw": 397.7228088378906
+  },
+  "plant": {
+   "monetised_rel_ref": [
+    0.9884352684020996,
+    0.9825414165854454,
+    0.9951367139816284
+   ],
+   "saving_rp_day_vs_ref": 123391.46875,
+   "cost_day": 3844349.5,
+   "dissat_ph_day": 820.0330810546875,
+   "peak_kw": 234.40054321289062
+  },
+  "public+units+plant": {
+   "monetised_rel_ref": [
+    0.9016819596290588,
+    0.8917840987443924,
+    0.9100675344467163
+   ],
+   "saving_rp_day_vs_ref": 974702.0,
+   "cost_day": 3432229.25,
+   "dissat_ph_day": 836.7288818359375,
+   "peak_kw": 214.4187774658203
+  }
+ }
+}

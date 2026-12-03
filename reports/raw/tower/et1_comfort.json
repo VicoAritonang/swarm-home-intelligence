@@ -1,0 +1,81 @@
+{
+ "data": {
+  "source": "ASHRAE Global Thermal Comfort DB II v2.1 (Zenodo 4993952)",
+  "rows": {
+   "train": 54893,
+   "val": 13879,
+   "test": 9766
+  },
+  "buildings": {
+   "train": 476,
+   "val": 102,
+   "test": 102
+  },
+  "features": [
+   "ta",
+   "rh",
+   "vel",
+   "met",
+   "clo",
+   "t_out",
+   "ac_mode",
+   "residential"
+  ]
+ },
+ "pmv_ppd": {
+  "n": 3921,
+  "auc_dissat": 0.5933220371204243,
+  "mae_tsv": 0.9049400663096149,
+  "brier_dissat": 0.1641466776332568,
+  "auc_dissat_tropical_res": 0.4386317907444668,
+  "mae_tsv_tropical_res": 0.8575641025641025,
+  "n_tropical_res": 78
+ },
+ "central": {
+  "auc_dissat": 0.6596870976936969,
+  "mae_tsv": 0.8501280546188354,
+  "brier_dissat": 0.17073262041982928,
+  "dissat_rate": 0.23448699569936515,
+  "auc_dissat_tropical": 0.601039817993841,
+  "mae_tsv_tropical": 0.9030326008796692,
+  "n_tropical": 4579,
+  "auc_dissat_tropical_res": 0.4809228039041703,
+  "mae_tsv_tropical_res": 0.6814301609992981,
+  "n_tropical_res": 175
+ },
+ "fedavg": {
+  "auc_dissat": 0.6946569634183097,
+  "mae_tsv": 0.8570268750190735,
+  "brier_dissat": 0.16885000013061743,
+  "dissat_rate": 0.23448699569936515,
+  "auc_dissat_tropical": 0.6157258131396063,
+  "mae_tsv_tropical": 0.9123275279998779,
+  "n_tropical": 4579,
+  "auc_dissat_tropical_res": 0.29991126885536823,
+  "mae_tsv_tropical_res": 0.7869974374771118,
+  "n_tropical_res": 175,
+  "clients": 276,
+  "rounds": 60,
+  "upload_mb": 93.43152,
+  "wall_s": 1499.2
+ },
+ "local_only": {
+  "auc_dissat": 0.5129086439050377,
+  "mae_tsv": 1.0546824981768925,
+  "brier_dissat": 0.19975297010987636,
+  "models": 12
+ },
+ "wall_s": 1516.0,
+ "central_on_pmv_rows": {
+  "auc_dissat": 0.636737475421272,
+  "mae_tsv": 0.7963142395019531,
+  "brier_dissat": 0.1577642574721499,
+  "dissat_rate": 0.2024993624075491,
+  "auc_dissat_tropical": 0.5859527846615364,
+  "mae_tsv_tropical": 0.8781676888465881,
+  "n_tropical": 953,
+  "auc_dissat_tropical_res": 0.5331991951710262,
+  "mae_tsv_tropical_res": 0.6851925253868103,
+  "n_tropical_res": 78
+ }
+}

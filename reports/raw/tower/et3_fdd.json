@@ -1,0 +1,208 @@
+{
+ "central": {
+  "tau": 0.8,
+  "k": 24,
+  "macro_f1": 0.5026847983235987,
+  "recall": {
+   "normal": 0.74557039379952,
+   "filter_clog": 0.2712358932012111,
+   "refrigerant_leak": 0.4272065739319836,
+   "sensor_drift": 0.9512663512385193,
+   "damper_stuck": 0.11855749883918898,
+   "lamp_failure": 0.9899480835082293
+  },
+  "faults": 273,
+  "detection_rate": 0.7106227106227107,
+  "delay_h_median": 2.541666666666667,
+  "delay_h_mean": 6.641323024054982,
+  "false_alarms_per_zone_day": 0.09691121511279162,
+  "diagnosis_acc": 0.8402061855670103,
+  "raw_argmax_rule": {
+   "tau": 0.5,
+   "k": 3,
+   "faults": 273,
+   "detection_rate": 0.9853479853479854,
+   "delay_h_median": 0.0,
+   "delay_h_mean": 1.3828996282527881,
+   "false_alarms_per_zone_day": 4.562317832242291,
+   "diagnosis_acc": 0.5985130111524164
+  },
+  "calibration_curve_train": [
+   {
+    "tau": 0.5,
+    "k": 6,
+    "detection_rate": 0.9857142857142858,
+    "false_alarms_per_zone_day": 1.9975787831513256,
+    "delay_h_median": 0.0
+   },
+   {
+    "tau": 0.7,
+    "k": 6,
+    "detection_rate": 0.8071428571428572,
+    "false_alarms_per_zone_day": 0.9030889235569421,
+    "delay_h_median": 0.3333333333333333
+   },
+   {
+    "tau": 0.8,
+    "k": 6,
+    "detection_rate": 0.6785714285714286,
+    "false_alarms_per_zone_day": 0.25520124804992195,
+    "delay_h_median": 0.25
+   },
+   {
+    "tau": 0.9,
+    "k": 6,
+    "detection_rate": 0.6214285714285714,
+    "false_alarms_per_zone_day": 0.08177223088923556,
+    "delay_h_median": 0.75
+   },
+   {
+    "tau": 0.95,
+    "k": 6,
+    "detection_rate": 0.5714285714285714,
+    "false_alarms_per_zone_day": 0.04403120124804991,
+    "delay_h_median": 0.875
+   },
+   {
+    "tau": 0.98,
+    "k": 6,
+    "detection_rate": 0.5571428571428572,
+    "false_alarms_per_zone_day": 0.02156630265210608,
+    "delay_h_median": 1.7916666666666667
+   },
+   {
+    "tau": 0.99,
+    "k": 6,
+    "detection_rate": 0.55,
+    "false_alarms_per_zone_day": 0.017073322932917315,
+    "delay_h_median": 2.4166666666666665
+   },
+   {
+    "tau": 0.5,
+    "k": 12,
+    "detection_rate": 0.9714285714285714,
+    "false_alarms_per_zone_day": 1.3380093603744148,
+    "delay_h_median": 0.0
+   },
+   {
+    "tau": 0.7,
+    "k": 12,
+    "detection_rate": 0.7785714285714286,
+    "false_alarms_per_zone_day": 0.5193884555382214,
+    "delay_h_median": 0.8333333333333334
+   },
+   {
+    "tau": 0.8,
+    "k": 12,
+    "detection_rate": 0.6571428571428571,
+    "false_alarms_per_zone_day": 0.1446739469578783,
+    "delay_h_median": 0.7916666666666667
+   },
+   {
+    "tau": 0.9,
+    "k": 12,
+    "detection_rate": 0.6,
+    "false_alarms_per_zone_day": 0.051219968798751944,
+    "delay_h_median": 1.2083333333333335
+   },
+   {
+    "tau": 0.95,
+    "k": 12,
+    "detection_rate": 0.5642857142857143,
+    "false_alarms_per_zone_day": 0.02605928237129485,
+    "delay_h_median": 1.4166666666666667
+   },
+   {
+    "tau": 0.98,
+    "k": 12,
+    "detection_rate": 0.5428571428571428,
+    "false_alarms_per_zone_day": 0.017073322932917315,
+    "delay_h_median": 2.2916666666666665
+   },
+   {
+    "tau": 0.99,
+    "k": 12,
+    "detection_rate": 0.5428571428571428,
+    "false_alarms_per_zone_day": 0.009884555382215287,
+    "delay_h_median": 2.9166666666666665
+   },
+   {
+    "tau": 0.5,
+    "k": 24,
+    "detection_rate": 0.9571428571428572,
+    "false_alarms_per_zone_day": 0.8887113884555381,
+    "delay_h_median": 0.7916666666666667
+   },
+   {
+    "tau": 0.7,
+    "k": 24,
+    "detection_rate": 0.7214285714285714,
+    "false_alarms_per_zone_day": 0.2596942277691107,
+    "delay_h_median": 1.8333333333333333
+   },
+   {
+    "tau": 0.8,
+    "k": 24,
+    "detection_rate": 0.6285714285714286,
+    "false_alarms_per_zone_day": 0.07009048361934477,
+    "delay_h_median": 1.8333333333333333
+   },
+   {
+    "tau": 0.9,
+    "k": 24,
+    "detection_rate": 0.5785714285714286,
+    "false_alarms_per_zone_day": 0.023363494539781586,
+    "delay_h_median": 2.25
+   },
+   {
+    "tau": 0.95,
+    "k": 24,
+    "detection_rate": 0.5571428571428572,
+    "false_alarms_per_zone_day": 0.01617472698907956,
+    "delay_h_median": 2.625
+   },
+   {
+    "tau": 0.98,
+    "k": 24,
+    "detection_rate": 0.5428571428571428,
+    "false_alarms_per_zone_day": 0.007188767550702027,
+    "delay_h_median": 3.5
+   },
+   {
+    "tau": 0.99,
+    "k": 24,
+    "detection_rate": 0.5428571428571428,
+    "false_alarms_per_zone_day": 0.00539157566302652,
+    "delay_h_median": 4.0
+   }
+  ]
+ },
+ "fedavg": {
+  "tau": 0.7,
+  "k": 24,
+  "macro_f1": 0.4653400806816015,
+  "recall": {
+   "normal": 0.8834063896221913,
+   "filter_clog": 0.09644921552436003,
+   "refrigerant_leak": 0.11865749220335627,
+   "sensor_drift": 0.7011132758140829,
+   "damper_stuck": 0.0016096579476861167,
+   "lamp_failure": 0.937783055340771
+  },
+  "faults": 273,
+  "detection_rate": 0.5238095238095238,
+  "delay_h_median": 3.4166666666666665,
+  "delay_h_mean": 6.448135198135197,
+  "false_alarms_per_zone_day": 0.09550670474883811,
+  "diagnosis_acc": 0.8391608391608392,
+  "upload_mb": 23.10912
+ },
+ "local": {
+  "macro_f1": 0.29369790250491873,
+  "detection_rate": 0.5631868131868132,
+  "delay_h_median": 5.90625,
+  "false_alarms_per_zone_day": 0.37231228897800744
+ },
+ "params": 18054,
+ "train_windows": 195712
+}
