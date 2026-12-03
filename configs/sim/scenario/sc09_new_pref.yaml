@@ -1,0 +1,5 @@
+name: SC-09
+desc: Penghuni baru dengan preferensi ekstrem (suka dingin)
+days: 14
+occupants: {personas: [wfh]}
+occupant_pref: {t_pref: 23.0, band: 0.8}

@@ -1,0 +1,9 @@
+name: SC-05
+desc: Peer B mati jam 19.00–21.00
+days: 2
+occupants: {personas: [office, office]}
+faults:
+  scheduled:
+    - {type: node_crash, node: peer_b, start: "D1T19:00", duration_min: 120}
+eval:
+  metrics: [HomeScore, TDH, VDH, Override, Failover_s, Δperf_fault]

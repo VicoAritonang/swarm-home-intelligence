@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+data/raw/
+data/processed/casas_*.npz
+*.part
+deploy/compose/.sandbox/
+reports/raw/**/checkpoint.npz
+reports/raw/train/**/hydra/
+
+# offline bundle (scripts/windows/prepare-offline.ps1) and its zip
+offline/
+/homeswarm-offline*.zip
+
+# TowerSwarm: regenerable training telemetry (scripts/tower/collect_telemetry.py). Kept in git because export_lab.py
+# (last step of every Lab preset) reads them: tower_telemetry_test_iid.npz (CrowdCast example), fdd_test_probs.npz
+# (FDD tickets; also run_ops_value.py)
+data/processed/tower_telemetry_train.npz
+reports/raw/tower/*.out
+# Lab job-runner state + logs are per machine (lab/jobs.py)
+reports/raw/tower/jobs/

@@ -1,0 +1,12 @@
+variant: ippo
+lr: 5.0e-4
+gamma: 0.99
+gae_lambda: 0.95
+clip: 0.2
+epochs: 4
+minibatches: 4
+ent_start: 0.01
+ent_end: 0.001
+vf_coef: 1.0
+max_grad_norm: 0.5
+hidden: [256, 256]

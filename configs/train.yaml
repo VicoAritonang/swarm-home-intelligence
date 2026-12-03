@@ -1,0 +1,22 @@
+# Hydra entry config for scripts/train.py (docs/07 §1, docs/16 §3)
+defaults:
+  - agent: mappo
+  - _self_
+
+seed: 0
+out_dir: reports/raw/train/${agent.variant}_s${seed}
+budget:
+  total_agent_steps: 8_000_000   # docs/16 §3 asks 200M on GPU; CPU sandbox budget (scaled equally for all variants)
+  n_envs: 32
+  rollout: 128
+  train_days: 2
+eval:
+  every: 25
+  houses: 16
+  days: 2
+house_overrides: {}
+hydra:
+  run:
+    dir: ${out_dir}/hydra
+  job:
+    chdir: false

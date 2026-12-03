@@ -1,0 +1,10 @@
+.venv
+.git
+**/__pycache__
+reports
+data/raw
+deploy/compose/.sandbox
+notebooks
+*.npz.part
+offline
+*.zip

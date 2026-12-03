@@ -1,0 +1,7 @@
+name: SC-10
+desc: Pintu terbuka saat rumah kosong
+days: 2
+occupants: {personas: [office, office]}
+faults:
+  scheduled:
+    - {type: door_open, start: "D1T10:30", duration_min: 30}

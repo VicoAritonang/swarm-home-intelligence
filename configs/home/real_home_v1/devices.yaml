@@ -1,0 +1,99 @@
+# Device Abstraction Layer for real_home_v1 (docs/12 §2, §4).
+# `backend` holds the Tuya LAN parameters. In the Docker sandbox, `ip` resolves to the
+# emulated device container and `local_key` is a sandbox-only key. On real hardware these
+# come from `python -m tinytuya wizard` (never commit real keys).
+#
+# DP ids are the numeric LAN ids (cloud "codes" in comments). Verify per real device with
+# `python -m tinytuya scan` (docs/12 note).
+devices:
+  - id: lamp_z1_a
+    zone: Z1
+    class: lamp
+    capabilities:
+      brightness: {type: discrete, values: [0, 10, 25, 50, 75, 100]}
+      cct_k: {type: discrete, values: [2700, 4000, 6000]}
+    physics: {lumen_max: 1055, power_w_max: 12}
+    backend: {kind: tuya_lan, device_id: "bf00lampz1a000000001", ip: lamp_z1_a, version: "3.3",
+              dp_map: {on: "20", mode: "21", bri: "22", cct: "23"},   # switch_led, work_mode, bright_value_v2, temp_value_v2
+              scale: {bri: [10, 1000], cct: [0, 1000]}}
+  - id: lamp_z1_b
+    zone: Z1
+    class: lamp
+    physics: {lumen_max: 806, power_w_max: 9}
+    backend: {kind: tuya_lan, device_id: "bf00lampz1b000000002", ip: lamp_z1_b, version: "3.3",
+              dp_map: {on: "20", mode: "21", bri: "22", cct: "23"}, scale: {bri: [10, 1000], cct: [0, 1000]}}
+  - id: curtain_z1
+    zone: Z1
+    class: curtain
+    backend: {kind: tuya_lan, device_id: "bf00curtz1000000003", ip: curtain_z1, version: "3.3",
+              dp_map: {control: "1", position: "2", position_state: "3"}}   # control, percent_control, percent_state
+  - id: ac_z1
+    zone: Z1
+    class: ac
+    capabilities:
+      power: {type: discrete, values: [off, on]}
+      setpoint: {type: discrete, values: [22, 23, 24, 25, 26, 27, 28]}
+    physics: {cooling_kw_nominal: 3.5, cop_nominal: 3.0, inverter: false}
+    backend: {kind: tuya_ir, device_id: "bf00irz1000000000004", ip: ir_z1, version: "3.3",
+              dp_map: {ir_send: "201"}, codeset: "sandbox_ac_v1", feedback: null}   # AC#2: no power feedback
+    shield: {min_on_s: 300, min_off_s: 180, max_changes_per_10min: 3}
+  - id: fan_z1
+    zone: Z1
+    class: fan
+    physics: {power_w: 45}
+    backend: {kind: tuya_lan, device_id: "bf00plugfan000000005", ip: fan_z1, version: "3.3",
+              dp_map: {on: "1", power: "19"}}   # switch_1, cur_power (0.1 W)
+  - id: plug_tv_z1
+    zone: Z1
+    class: plug
+    controllable: false
+    physics: {appliance: tv}
+    backend: {kind: tuya_lan, device_id: "bf00plugtv0000000006", ip: plug_tv_z1, version: "3.3",
+              dp_map: {on: "1", power: "19"}}
+  - id: lamp_z2
+    zone: Z2
+    class: lamp
+    physics: {lumen_max: 1055, power_w_max: 12}
+    backend: {kind: tuya_lan, device_id: "bf00lampz2000000007", ip: lamp_z2, version: "3.3",
+              dp_map: {on: "20", mode: "21", bri: "22", cct: "23"}, scale: {bri: [10, 1000], cct: [0, 1000]}}
+  - id: curtain_z2
+    zone: Z2
+    class: curtain
+    backend: {kind: tuya_lan, device_id: "bf00curtz2000000008", ip: curtain_z2, version: "3.3",
+              dp_map: {control: "1", position: "2", position_state: "3"}}
+  - id: ac_z2
+    zone: Z2
+    class: ac
+    capabilities:
+      power: {type: discrete, values: [off, on]}
+      setpoint: {type: discrete, values: [22, 23, 24, 25, 26, 27, 28]}
+    physics: {cooling_kw_nominal: 2.6, cop_nominal: 3.2, inverter: false}
+    backend: {kind: tuya_ir, device_id: "bf00irz2000000000009", ip: ir_z2, version: "3.3",
+              dp_map: {ir_send: "201"}, codeset: "sandbox_ac_v1", feedback: plug_ac_z2}   # AC#1 + plug monitor
+    shield: {min_on_s: 300, min_off_s: 180, max_changes_per_10min: 3}
+  - id: plug_ac_z2
+    zone: Z2
+    class: plug
+    controllable: false
+    physics: {appliance: ac_monitor, monitors: ac_z2}
+    backend: {kind: tuya_lan, device_id: "bf00plugac0000000010", ip: plug_ac_z2, version: "3.3",
+              dp_map: {on: "1", power: "19"}}
+  - id: lamp_z3
+    zone: Z3
+    class: lamp
+    physics: {lumen_max: 806, power_w_max: 9}
+    backend: {kind: tuya_lan, device_id: "bf00lampz3000000011", ip: lamp_z3, version: "3.3",
+              dp_map: {on: "20", mode: "21", bri: "22", cct: "23"}, scale: {bri: [10, 1000], cct: [0, 1000]}}
+  - id: plug_rice_z3
+    zone: Z3
+    class: plug
+    controllable: false
+    physics: {appliance: rice_cooker}
+    backend: {kind: tuya_lan, device_id: "bf00plugrc0000000012", ip: plug_rice_z3, version: "3.3",
+              dp_map: {on: "1", power: "19"}}
+  - id: lamp_z4
+    zone: Z4
+    class: lamp
+    physics: {lumen_max: 600, power_w_max: 7}
+    backend: {kind: tuya_lan, device_id: "bf00lampz4000000013", ip: lamp_z4, version: "3.3",
+              dp_map: {on: "20", mode: "21", bri: "22", cct: "23"}, scale: {bri: [10, 1000], cct: [0, 1000]}}

@@ -1,0 +1,5 @@
+name: SC-11
+desc: Tarif puncak (TOU) + beban deferrable
+days: 2
+tariff: tou
+occupants: {personas: [office, wfh]}

@@ -1,0 +1,8 @@
+menu "HomeSwarm sensor node"
+config HS_NODE_ID
+    string "Node id"
+    default "node-a"
+config HS_ZONE
+    string "Zone id"
+    default "Z1"
+endmenu

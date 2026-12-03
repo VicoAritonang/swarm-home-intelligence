@@ -1,0 +1,55 @@
+# Reference building for TowerSwarm (docs/21 §2). Fictional mid-upper apartment tower in Jakarta.
+# The procedural generator (homeswarm/tower/building_gen.py) samples variations around these values
+# for train/val/test splits; `reference: true` reproduces exactly this building.
+name: Menara Swarm
+city: jakarta
+residential_floors: 20          # L2..L21
+units_per_floor: 10             # double-loaded corridor, 5 north-facing + 5 south-facing
+unit_mix:                       # area m², share, residents (min, max)
+  studio: [24, 0.30, 1, 2]
+  1br:    [36, 0.35, 1, 2]
+  2br:    [54, 0.25, 2, 4]
+  3br:    [80, 0.10, 3, 4]
+corridor_ac: true               # enclosed, air-conditioned corridors (common in Jakarta mid/upper towers)
+podium:                         # area m², ceiling m, glazing m² [W/N-facing, S/E-facing]
+  lobby:     [350, 6.0, [120, 60]]
+  lift_lobby_gf: [60, 3.5, [0, 0]]
+  office:    [80, 3.0, [10, 0]]     # building management + mail/parcel room
+  hall:      [250, 4.5, [40, 0]]    # function hall (bookable: weddings, arisan, RT/RW meetings)
+  gym:       [150, 3.5, [30, 0]]
+  cowork:    [180, 3.5, [40, 0]]
+  kids:      [70, 3.0, [10, 0]]
+  musholla:  [70, 3.0, [8, 0]]
+basement:
+  levels: 2
+  zones_per_level: 2
+  area_per_zone: 1500
+plant:
+  contract_kva: 555               # PLN B-3/TM standard tier
+  power_factor: 0.9
+  k_wbp: 1.5                      # WBP multiplier K (PLN: 1.4 ≤ K ≤ 2, set per region)
+  base_kw: 25                     # security, CCTV, access control, network, pressurisation fans
+  pv_kwp: 120                     # rooftop PV (no export credit: Permen ESDM 2/2024)
+  bess_kwh: 200                   # proposed retrofit battery
+  bess_kw: 100
+  ev_chargers: 10                 # 7.4 kW AC, OCPP-managed
+  ev_kw: 7.4
+  transfer_pumps: 2               # ground tank → roof tank
+  pump_kw: 11
+  pump_m3h: 30
+  roof_tank_m3: 60
+  water_lpd: 150                  # litres per person per day
+  pool_pump_kw: 3.7
+  pool_hours: 8
+  elevators: 4
+  elevator_standby_kw: 1.2
+  elevator_trip_kwh: 0.04
+residents:
+  opt_in_frac: 0.4                # units enrolled in the demand-flex programme
+  unit_sensor_frac: 0.6           # units with presence sensor + smart AC controller (incl. all opted-in)
+  t_pref_mu: 24.0
+  t_pref_sd: 1.3
+  leave_on_mean: 0.15             # share of departures that leave the AC running
+  night_ac_mean: 0.85
+  car_share: 0.55
+peers: 8                          # edge compute nodes (basement/GF, podium, 6 × floor groups)

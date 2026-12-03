@@ -1,0 +1,7 @@
+name: SC-07
+desc: PIR ruang tamu stuck-at-0 (fusi sensor + decay)
+days: 2
+occupants: {personas: [office, wfh]}
+faults:
+  scheduled:
+    - {type: pir_stuck, zone: Z1, start: "D1T00:00", duration_min: 2880}

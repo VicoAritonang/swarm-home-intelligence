@@ -1,0 +1,7 @@
+# E1 — control structure: centralised vs independent vs CTDE (docs/05 E1)
+id: E1
+variants: [mappo, ippo, central]
+seeds: [0, 1]
+budget_agent_steps: 8_000_000
+eval: {split: test_iid, houses: 100, days: 7, seed: 100}
+baseline: rbc_ha

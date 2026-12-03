@@ -1,0 +1,19 @@
+# M10 hard shield — declarative, audited, never modified by learning (docs/03 §5, docs/02 §8)
+rules:
+  ac:
+    min_on_min: 5            # compressor protection
+    min_off_min: 3
+    min_change_interval_min: 2
+    setpoint_min_c: 22
+    setpoint_max_c: 28
+  curtain:
+    min_interval_min: 5
+    frozen_in_sleep: true
+  lamp:
+    presence_threshold: 0.7  # never leave an occupied room dark at night (unless sleep mode)
+    night_start_min: 1080    # 18:00
+    night_end_min: 360       # 06:00
+  override:
+    hold_min: 30             # manual override always wins for hold_time
+  power:
+    hard_cap_w: 3500         # reject actions that push P_total over the MCB-safe cap

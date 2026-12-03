@@ -1,0 +1,5 @@
+name: SC-01
+desc: Hari kerja normal, 2 penghuni
+house: real_home_v1
+days: 2
+occupants: {personas: [office, office]}

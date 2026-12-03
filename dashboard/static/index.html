@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeSwarm — Home Field Map</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d2327; --muted: #6b7378; --line: #e1ded6;
+    --ok: #2f8f5b; --bad: #c4453c; --warn: #c98a1b; --accent: #2f6fb0; --sun: #e2a33a;
+    --cool: #3f86c9; --warm: #d9663f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181b; --panel: #1d2226; --ink: #e8eaeb; --muted: #95a0a6; --line: #2d3439;
+      --ok: #4fb37c; --bad: #e0675d; --warn: #e0a53c; --accent: #6aa7e3; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; letter-spacing: .2px; }
+  header .clock { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .pill { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 16px; padding: 16px 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 12px 16px; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  svg text { fill: var(--ink); font-size: 12px; }
+  .zone-label { font-weight: 600; }
+  .small { font-size: 11px; fill: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .kpi b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .ev { padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; }
+  .ev .k { font-weight: 600; margin-right: 6px; }
+  .k.failover { color: var(--bad); } .k.shield { color: var(--warn); } .k.override { color: var(--accent); } .k.fallback { color: var(--bad); }
+  .stack > * + * { margin-top: 16px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12px; margin-top: 8px; }
+  canvas { width: 100%; height: 90px; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>HomeSwarm · Home Field Map</h1>
+  <span class="clock" id="clock">menunggu world…</span>
+  <span class="pill" id="price">harga —</span>
+  <span class="pill" id="conn">offline</span>
+</header>
+<main>
+  <section class="stack">
+    <div class="card">
+      <h2>Denah real_home_v1 — peta bersama (CRDT) vs kenyataan</h2>
+      <svg id="plan" viewBox="0 0 600 420" width="100%" role="img" aria-label="Denah rumah"></svg>
+      <div class="legend">
+        <span>warna = suhu di peta (biru 24 °C → oranye 31 °C)</span>
+        <span>● orang (ground truth)</span>
+        <span>◯ lingkaran = presence di peta</span>
+        <span>usia = staleness sel CRDT</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Daya total (W)</h2>
+      <canvas id="power" width="800" height="120"></canvas>
+    </div>
+    <div class="card">
+      <h2>Perangkat (state aktual di world)</h2>
+      <table id="devices"><thead><tr><th>Perangkat</th><th>State</th><th>Aksi agen terakhir</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+  <section class="stack">
+    <div class="card">
+      <h2>KPI sesi (dari world)</h2>
+      <div class="grid2" id="kpis"></div>
+    </div>
+    <div class="card">
+      <h2>Compute peers (Pi virtual)</h2>
+      <table id="peers"><thead><tr><th>Peer</th><th>Agen</th><th>Tuya p50/p99</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Sensor nodes (ESP32 virtual)</h2>
+      <table id="nodes"><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Kejadian</h2>
+      <div id="events" class="muted">belum ada kejadian</div>
+    </div>
+  </section>
+</main>
+<script>
+const ZONES = {
+  Z2: {x: 0, y: 0, w: 380, h: 140, name: "Kamar (Z2)"},
+  Z5: {x: 380, y: 0, w: 220, h: 140, name: "Kamar mandi (Z5)"},
+  Z4: {x: 0, y: 140, w: 140, h: 160, name: "Lorong (Z4)"},
+  Z1: {x: 140, y: 140, w: 460, h: 160, name: "Ruang tamu (Z1)"},
+  Z3: {x: 0, y: 300, w: 600, h: 120, name: "Dapur (Z3)"},
+};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function tempColor(t) {
+  if (t == null || isNaN(t)) return css('--line');
+  const f = Math.max(0, Math.min(1, (t - 24) / 7));
+  const a = [63, 134, 201], b = [217, 102, 63];
+  const c = a.map((v, i) => Math.round(v + (b[i] - v) * f));
+  return `rgba(${c[0]},${c[1]},${c[2]},0.28)`;
+}
+function el(tag, attrs, text) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function fmt(v, d = 1) { return v == null || isNaN(v) ? "—" : Number(v).toFixed(d); }
+function drawPlan(s) {
+  const svg = document.getElementById("plan");
+  svg.innerHTML = "";
+  const truth = Object.fromEntries((s.truth.zones || []).map(z => [z.id, z]));
+  for (const [id, g] of Object.entries(ZONES)) {
+    const m = (s.zones[id] || {}).map, se = (s.zones[id] || {}).sense, tz = truth[id] || {};
+    svg.appendChild(el("rect", {x: g.x + 2, y: g.y + 2, width: g.w - 4, height: g.h - 4, rx: 6,
+      fill: tempColor(m ? m.temp : (se ? se.temp : null)), stroke: css('--line'), "stroke-width": 2}));
+    svg.appendChild(el("text", {x: g.x + 12, y: g.y + 22, class: "zone-label"}, g.name));
+    const lines = [];
+    if (m) lines.push(`peta: ${fmt(m.temp)} °C · presence ${fmt(m.presence, 2)} · debt ${fmt(m.debt, 1)}`);
+    else lines.push("peta: (belum ada sel)");
+    if (tz.t_air != null) lines.push(`nyata: ${fmt(tz.t_air)} °C · ${fmt(tz.lux, 0)} lux · ${(tz.activities || []).join(", ") || "kosong"}`);
+    if (m) lines.push(`usia sel ${fmt(m.age_s, 1)} s · sumber ${m.sources}`);
+    lines.forEach((t, i) => svg.appendChild(el("text", {x: g.x + 12, y: g.y + 42 + i * 16, class: i ? "small" : ""}, t)));
+    const cx = g.x + g.w - 34, cy = g.y + 34;
+    if (m) svg.appendChild(el("circle", {cx, cy, r: 6 + 16 * m.presence, fill: "none", stroke: css('--accent'),
+      "stroke-width": 2, opacity: Math.max(0.25, m.conf || 1)}));
+    for (let i = 0; i < (tz.people || 0); i++)
+      svg.appendChild(el("circle", {cx: g.x + 18 + i * 16, cy: g.y + g.h - 18, r: 6, fill: css('--ink')}));
+  }
+}
+function drawPower(s) {
+  const c = document.getElementById("power"), ctx = c.getContext("2d");
+  const W = c.width, H = c.height; ctx.clearRect(0, 0, W, H);
+  const pts = s.power; if (pts.length < 2) return;
+  const max = Math.max(2000, ...pts.map(p => p[1]));
+  ctx.strokeStyle = css('--accent'); ctx.lineWidth = 2; ctx.beginPath();
+  pts.forEach((p, i) => { const x = i / (pts.length - 1) * W, y = H - p[1] / max * (H - 10) - 5; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  ctx.stroke(); ctx.fillStyle = css('--muted'); ctx.font = "20px system-ui";
+  ctx.fillText(`${Math.round(pts[pts.length - 1][1])} W (maks skala ${Math.round(max)} W)`, 8, 22);
+}
+function render(s) {
+  const t = s.truth;
+  if (t.sim_min != null) {
+    const h = String(Math.floor(t.minute_of_day / 60)).padStart(2, "0"), m = String(t.minute_of_day % 60).padStart(2, "0");
+    document.getElementById("clock").textContent = `hari ${t.day + 1}, ${h}:${m} · luar ${fmt(t.t_out)} °C · ${t.away} orang di luar rumah`;
+  }
+  if (s.price.level != null) document.getElementById("price").textContent = `shadow price ×${s.price.multiplier} (level ${s.price.level})`;
+  drawPlan(s); drawPower(s);
+  const k = t.kpi || {};
+  const kp = [["Energi", fmt(k.energy_kwh, 2) + " kWh"], ["Biaya", "Rp " + fmt(k.cost, 0)], ["TDH", fmt(k.tdh, 2) + " °C·h"],
+    ["VDH", fmt(k.vdh, 2)], ["Override", fmt(k.overrides, 0)], ["Perintah LAN", fmt(k.lan_switches, 0)],
+    ["Puncak 15 mnt", fmt(k.peak_w, 0) + " W"], ["IR hilang", fmt(k.ir_lost, 0)]];
+  document.getElementById("kpis").innerHTML = kp.map(([a, b]) => `<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join("");
+  const pb = document.querySelector("#peers tbody");
+  pb.innerHTML = Object.entries(s.peers).sort().map(([p, i]) => `<tr><td><span class="dot" style="background:${i.alive ? css('--ok') : css('--bad')}"></span>${p}${i.alive ? "" : ` <span class="muted">(${i.silent_s}s)</span>`}</td><td>${(i.roles || []).join(", ") || "—"}</td><td>${fmt(i.lat_p50, 0)}/${fmt(i.lat_p99, 0)} ms</td></tr>`).join("");
+  const nb = document.querySelector("#nodes tbody");
+  nb.innerHTML = Object.entries(s.nodes).sort().map(([n, i]) => `<tr><td><span class="dot" style="background:${i.alive ? css('--ok') : css('--bad')}"></span>${n}</td><td>${i.events} event</td><td>${i.fallback ? "<b style='color:var(--bad)'>fallback L-C</b>" : "normal"}</td></tr>`).join("");
+  const db = document.querySelector("#devices tbody");
+  const intents = s.intents || {};
+  db.innerHTML = Object.entries(t.devices || {}).map(([d, v]) => {
+    const z = "Z" + d.match(/z(\d)/)[1]; const it = intents[z];
+    return `<tr><td>${d}</td><td>${v.on ? "ON" : "off"} ${v.level ? "· " + Math.round(v.level * 100) + "%" : ""}</td><td class="muted">${it ? it.node + " · " + it.step_ms + " ms" : "—"}</td></tr>`;
+  }).join("");
+  const ev = document.getElementById("events");
+  ev.innerHTML = s.events.length ? s.events.map(e => `<div class="ev"><span class="k ${e.kind}">${e.kind}</span>${e.text} <span class="muted">${new Date(e.ts * 1000).toLocaleTimeString()}</span></div>`).join("") : "belum ada kejadian";
+}
+function connect() {
+  const ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+  ws.onopen = () => document.getElementById("conn").textContent = "live";
+  ws.onclose = () => { document.getElementById("conn").textContent = "offline"; setTimeout(connect, 2000); };
+  ws.onmessage = m => render(JSON.parse(m.data));
+}
+connect();
+</script>
+</body>
+</html>

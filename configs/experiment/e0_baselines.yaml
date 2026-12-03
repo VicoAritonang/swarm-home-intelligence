@@ -1,0 +1,4 @@
+# E0 — baseline suite on test_iid (docs/05 E0)
+id: E0
+policies: [rbc_ha, rbc_sched, random, noop]
+eval: {split: test_iid, houses: 100, days: 7, seed: 100}

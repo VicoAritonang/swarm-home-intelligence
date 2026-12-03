@@ -1,0 +1,7 @@
+name: SC-05a
+desc: Peer A (yang memegang agen terbanyak menurut HRW) mati jam 19.00–21.00
+days: 2
+occupants: {personas: [office, office]}
+faults:
+  scheduled:
+    - {type: node_crash, node: peer_a, start: "D1T19:00", duration_min: 120}

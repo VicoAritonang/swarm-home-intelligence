@@ -1,0 +1,45 @@
+# CASAS / ARAS activity labels → HomeSwarm taxonomy (docs/13 §2.1). Reviewed manually.
+casas:
+  Sleeping: sleep
+  Bed_to_Toilet: toilet
+  Meal_Preparation: cook
+  Wash_Dishes: cook
+  Eating: eat
+  Work: work_study
+  Relax: relax_tv
+  Enter_Home: enter_leave
+  Leave_Home: enter_leave
+  Housekeeping: idle_other
+  Respirate: idle_other
+  # Milan / Cairo / Tulum variants
+  Master_Bedroom_Activity: idle_other
+  Bed_to_toilet: toilet
+  Kitchen_Activity: cook
+  Guest_Bathroom: toilet
+  Master_Bathroom: hygiene
+  Read: relax_tv
+  Watch_TV: relax_tv
+  Desk_Activity: work_study
+  Chores: idle_other
+  Dining_Rm_Activity: eat
+  Meditate: relax_tv
+  Sleep: sleep
+  Eve_Meds: idle_other
+  Morning_Meds: idle_other
+  Leave_Home_: enter_leave
+aras:
+  Sleeping: sleep
+  Preparing Breakfast: cook
+  Preparing Lunch: cook
+  Preparing Dinner: cook
+  Having Breakfast: eat
+  Having Lunch: eat
+  Having Dinner: eat
+  Studying: work_study
+  Watching TV: relax_tv
+  Listening Music: relax_tv
+  Washing Dishes: cook
+  Going Out: away
+  Cleaning: idle_other
+  Toileting: toilet
+  Showering: hygiene

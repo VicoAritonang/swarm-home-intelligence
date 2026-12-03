@@ -1,0 +1,13 @@
+# LF everywhere (Dockerfiles, *.sh and Python run inside Linux containers); CRLF only for Windows scripts
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+*.npz binary
+*.pt binary
+*.png binary
+*.zip binary
+
+# datasets stay byte-exact (sha256 in data/manifest.json)
+data/** -text

@@ -1,0 +1,19 @@
+# TowerSwarm Lab — docker compose -f deploy/compose/lab.yml up -d  →  http://localhost:8090
+# (jobs needing PyTorch or data/raw — FDD, CrowdCast, ComfortNet, telemetry — run only in the native .venv: .\hs.ps1 lab)
+name: towerswarm-lab
+services:
+  lab:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/lab.Dockerfile
+    image: homeswarm-lab:latest
+    container_name: ts-lab
+    ports:
+      - "127.0.0.1:8090:8090"   # localhost only: the Lab can start training jobs
+    volumes:
+      # results + checkpoints + job state (the Eksperimen tab writes here), report and exported lab data
+      - ../../reports:/app/reports
+      - ../../lab/data:/app/lab/data
+    environment:
+      JAX_PLATFORMS: cpu
+    restart: unless-stopped

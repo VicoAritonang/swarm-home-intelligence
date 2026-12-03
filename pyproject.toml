@@ -1,0 +1,84 @@
+[project]
+name = "homeswarm"
+version = "0.1.0"
+description = "HomeSwarm — decentralized collaborative intelligence for smart homes (MARL + CRDT stigmergy + gossip learning)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26",
+  "pyyaml>=6.0",
+  "msgpack>=1.0",
+]
+
+[project.optional-dependencies]
+# Simulator + training (laptop / GPU box)
+sim = [
+  "jax>=0.4.35",
+  "optax>=0.2.3",
+  "scipy>=1.13",
+  "gymnasium>=1.0",
+  "pettingzoo>=1.24",
+  "hydra-core>=1.3",
+  "omegaconf>=2.3",
+  "matplotlib>=3.8",
+  "pillow>=10.0",
+  "pandas>=2.2",
+]
+# Perception + federated learning
+perception = [
+  "torch>=2.4",
+  "scikit-learn>=1.5",
+]
+# Runtime on compute peers (Pi) and the Docker sandbox
+runtime = [
+  "eclipse-zenoh>=1.0",
+  "paho-mqtt>=2.0",
+  "tinytuya>=1.15",
+  "cryptography>=42",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+]
+dev = [
+  "pytest>=8.0",
+  "hypothesis>=6.100",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "pre-commit>=3.7",
+  "types-PyYAML",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["homeswarm"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E741", "B008", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# closures are consumed within the same loop iteration (experiment drivers)
+"scripts/*" = ["B023"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "homeswarm.core.*"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "slow: long-running tests (sim validation over many days)",
+  "docker: requires the docker sandbox to be running",
+]
+addopts = "-m 'not docker'"

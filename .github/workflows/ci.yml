@@ -1,0 +1,25 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv python install 3.12
+      - run: uv venv && uv pip install -e ".[sim,runtime,dev]"
+      - name: lint
+        run: uv run ruff check homeswarm tests scripts dashboard
+      - name: types (strict for core/)
+        run: uv run mypy homeswarm/core
+      - name: unit + property tests
+        run: uv run pytest -q -m "not slow"
+      - name: smoke sim (throughput)
+        run: uv run python scripts/benchmark_sim.py --houses 16 --steps 64
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f deploy/docker/runtime.Dockerfile -t homeswarm-runtime:ci .

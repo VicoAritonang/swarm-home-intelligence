@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TowerSwarm Lab</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#16202a;--muted:#5b6876;--line:#dfe3e8;--accent:#2f6fde;--good:#1d9a6c;--bad:#d1495b;--warn:#e09f3e;
+--bms:#8a94a6;--rbc:#e09f3e;--marl:#2f6fde;--ippo:#7d5fd3;--hive:#18a2a2;--hivedec:#1d9a6c;--nomsg:#b5651d;--iso:#c2417a;--wbp:rgba(209,73,91,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1419;--panel:#161d25;--ink:#e6edf3;--muted:#93a1b0;--line:#2a3440;--wbp:rgba(209,73,91,.15)}}
+:root[data-theme=dark]{--bg:#0f1419;--panel:#161d25;--ink:#e6edf3;--muted:#93a1b0;--line:#2a3440;--wbp:rgba(209,73,91,.15)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+h1{font-size:18px;margin:0}h1 small{color:var(--muted);font-weight:400;margin-left:6px}
+nav{display:flex;flex-wrap:wrap;gap:4px}nav button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 11px;border-radius:7px;cursor:pointer;font:inherit}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:1320px;margin:0 auto;padding:18px 16px 60px}section{display:none}section.on{display:block}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.card h3{margin:0 0 8px;font-size:14px}.muted{color:var(--muted)}.big{font-size:26px;font-weight:650;letter-spacing:-.01em}
+.kpi .row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}.kpi .row:last-child{border:0}
+.pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+.good{color:var(--good)}.bad{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+select,input,button.b{font:inherit;padding:6px 9px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button.b{cursor:pointer}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+input[type=range]{padding:0;flex:1;min-width:160px}
+canvas{width:100%;display:block}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}.scroll{overflow-x:auto}
+.ticket{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}.ticket b{min-width:64px}
+</style>
+</head>
+<body>
+<header>
+  <h1>TowerSwarm Lab <small id="subtitle">Menara Swarm · simulasi</small></h1>
+  <nav id="nav"></nav>
+</header>
+<main>
+<section id="s-ringkasan">
+  <div class="grid g4" id="kpiCards"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Energi per subsistem (kWh/hari, gedung uji)</h3><canvas id="cBreak" height="260"></canvas><div class="legend" id="lBreak"></div></div>
+    <div class="card"><h3>Total termoneter per komponen (Rp juta/hari)</h3><canvas id="cMon" height="260"></canvas><div class="legend" id="lMon"></div>
+      <div class="note">Total termoneter = tagihan listrik + harga eksplisit untuk ketidaknyamanan, CO₂, cahaya kurang, override, tunggu lift, EV, kolam, tangki, puncak, switch (asumsi di docs/22 §5).</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Tabel KPI (rata-rata gedung uji yang tidak pernah dilihat)</h3><div class="scroll" id="kpiTable"></div></div>
+</section>
+
+<section id="s-gedung">
+  <div class="toolbar">
+    <label>Lapisan <select id="layer"><option value="t_air">Suhu udara</option><option value="pd">P(tidak puas)</option><option value="people">Orang</option><option value="light">Mode lampu</option><option value="ac_on">AC menyala</option><option value="co2">CO₂</option></select></label>
+    <button class="b primary" id="play">▶ Putar</button>
+    <input type="range" id="time" min="0" max="95" value="72">
+    <span id="clock" class="pill">18:00</span>
+  </div>
+  <div class="grid g3" id="panels"></div>
+  <div class="legend" id="layerLegend"></div>
+  <div class="card" style="margin-top:14px"><h3>Daya grid gedung (kW) — pita merah = WBP</h3><canvas id="cGrid" height="220"></canvas><div class="legend" id="lGrid"></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Biaya kumulatif hari ini (Rp juta)</h3><canvas id="cCost" height="200"></canvas></div>
+    <div class="card"><h3>SoC baterai (%) & tangki atas (%)</h3><canvas id="cSoc" height="200"></canvas><div class="legend" id="lSoc"></div></div>
+  </div>
+  <div class="note">Gedung referensi Menara Swarm (20 lantai hunian × 10 unit, podium, 2 basement), satu hari cuaca uji. Setiap panel adalah policy berbeda pada gedung, penghuni, dan cuaca yang sama.</div>
+</section>
+
+<section id="s-learning">
+  <div class="grid g2">
+    <div class="card"><h3>Return validasi per hari (gedung unseen) vs agent-step</h3><canvas id="cLret" height="260"></canvas><div class="legend" id="lLret"></div></div>
+    <div class="card"><h3>Biaya listrik validasi (Rp juta/hari)</h3><canvas id="cLcost" height="260"></canvas><div class="legend" id="lLcost"></div></div>
+    <div class="card"><h3>Jam-orang tidak puas (validasi)</h3><canvas id="cLdis" height="240"></canvas></div>
+    <div class="card"><h3>Reward rata-rata per agen per langkah (training)</h3><canvas id="cLrew" height="240"></canvas><div class="note">Bergerigi karena tiap rollout (8 jam) mencakup jam yang berbeda (siang vs WBP); yang penting tren naiknya.</div></div>
+  </div>
+  <div class="card" style="margin-top:14px" id="learnNote"></div>
+</section>
+
+<section id="s-nyaman">
+  <div class="grid g2">
+    <div class="card"><h3>ComfortNet — P(tidak puas) vs suhu (dilatih dari ASHRAE DB II)</h3><canvas id="cComfort" height="280"></canvas><div class="legend" id="lComfort"></div></div>
+    <div class="card"><h3>ET1 — kualitas prediksi di gedung yang tidak pernah dilihat</h3><div id="et1"></div></div>
+  </div>
+</section>
+
+<section id="s-ops">
+  <div class="grid g3">
+    <div class="card"><h3>ET3 — FDD</h3><div id="et3"></div></div>
+    <div class="card"><h3>ET4 — Nilai rupiah FDD</h3><div id="et4"></div></div>
+    <div class="card"><h3>ET6 — Ketahanan node edge</h3><div id="et6"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Antrean work order otomatis (1 gedung uji, 4 hari, aturan ET3 τ 0,8 · 2 jam)</h3><div id="tickets" style="max-height:360px;overflow:auto"></div></div>
+    <div class="card"><h3>CrowdCast — aula: aktual vs forecast +30 menit</h3><canvas id="cCrowd" height="260"></canvas><div class="legend" id="lCrowd"></div><div id="et5"></div></div>
+  </div>
+</section>
+
+<section id="s-whatif">
+  <div class="card">
+    <h3>What-if — jalankan TowerSwarm-Sim langsung (gedung referensi)</h3>
+    <div class="toolbar">
+      <label>Policy <select id="wPol"><option value="bms_schedule">BMS-Schedule</option><option value="smart_rbc" selected>Smart-RBC</option><option value="mfmappo">MF-MAPPO</option></select></label>
+      <label>K WBP <input id="wK" type="number" step="0.1" value="1.5" style="width:70px"></label>
+      <label>Opt-in unit <input id="wOpt" type="number" step="0.1" value="0.4" style="width:70px"></label>
+      <label>PV kWp <input id="wPv" type="number" step="10" value="120" style="width:80px"></label>
+      <label>BESS kWh <input id="wB" type="number" step="50" value="200" style="width:80px"></label>
+      <label>Hari <input id="wD" type="number" min="1" max="3" value="1" style="width:55px"></label>
+      <button class="b primary" id="wRun">Jalankan</button><span id="wStat" class="muted"></span>
+    </div>
+    <div class="grid g4" id="wKpi"></div>
+    <canvas id="cWhat" height="220" style="margin-top:10px"></canvas><div class="legend" id="lWhat"></div>
+    <div class="note">Membutuhkan server <code>python -m uvicorn lab.app:app --port 8090</code>. Panggilan pertama per policy memicu kompilasi JAX (±15–40 detik). Hasil yang dijalankan disimpan di riwayat bawah untuk dibandingkan.</div>
+    <div class="scroll" id="wHist" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section id="s-eksperimen">
+  <div class="grid g2">
+    <div class="card">
+      <h3>Jalankan eksperimen di PC ini</h3>
+      <div class="muted" id="jMachine">menghubungi server…</div>
+      <div class="toolbar" style="margin-top:10px">
+        <span class="muted">Preset:</span><span id="jPresets"></span>
+      </div>
+      <div class="toolbar">
+        <label>Agent-step per run <select id="jSteps"><option value="2000000">2 juta (uji)</option><option value="10000000">10 juta</option><option value="20000000">20 juta</option><option value="40000000" selected>40 juta (laporan)</option><option value="80000000">80 juta</option></select></label>
+        <label>Training paralel <select id="jPar"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label><input type="checkbox" id="jQuick"> eval cepat (8 gedung × 2 hari)</label>
+      </div>
+      <div class="toolbar">
+        <button class="b primary" id="jStart">▶ Start</button>
+        <button class="b" id="jPause">❚❚ Jeda antrean</button>
+        <button class="b" id="jResume">↻ Lanjutkan</button>
+        <button class="b" id="jCancel">✕ Batalkan semua</button>
+        <button class="b" id="jClear">Bersihkan riwayat</button>
+        <span id="jEst" class="pill"></span>
+      </div>
+      <div class="note">Hanya job terdaftar yang bisa dijalankan. Training berjalan sebagai proses Python terpisah (aman ditinggal; status tersimpan di <code>reports/raw/tower/jobs/</code>). Evaluasi, robustness, sensitivitas, dan laporan otomatis menunggu semua training selesai. Setelah job <b>Laporan</b> selesai, muat ulang halaman untuk melihat hasil baru di semua tab.</div>
+    </div>
+    <div class="card">
+      <h3>Apa yang dimaksud "swarm" di sini?</h3>
+      <div class="kpi">
+        <div class="row"><span><b>Swarm perangkat (spesies)</b></span><span class="muted">semua AC berbagi satu "otak AC", semua lampu satu "otak lampu", … — 9 spesies: AC, lampu, ventilasi, unit, BESS, pompa, EV, sinyal fleksibilitas, lift</span></div>
+        <div class="row"><span><b>Swarm area (hive)</b></span><span class="muted">setiap zona — termasuk unit pasif — mengirim pesan 16-d ke tetangga, lantai, dan gedung lewat peta stigmergi yang lossy</span></div>
+        <div class="row"><span><b>Swarm learning</b></span><span class="muted">tiap node edge punya salinan model sendiri, belajar dari agennya sendiri, gossip ring dengan node tetangga + federasi per peran antar-gedung; tanpa server, tanpa critic global</span></div>
+        <div class="row"><span><b>Ablasi</b></span><span class="muted">tanpa pesan · node terisolasi · parameter bersama (hive) · kebijakan datar (MF-MAPPO/IPPO)</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Pilih run training (varian × seed)</h3><div class="scroll" id="jMatrix"></div>
+    <h3 style="margin-top:14px">Pasca-proses</h3><div id="jPost"></div></div>
+  <div class="card" style="margin-top:14px"><h3>Antrean & progres</h3><div class="scroll" id="jQueue"><div class="muted">kosong</div></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Kurva validasi live (semua run)</h3><canvas id="cJobs" height="280"></canvas><div class="legend" id="lJobs"></div></div>
+    <div class="card"><h3>Log <span id="jLogId" class="muted"></span></h3><pre id="jLog" style="max-height:320px;overflow:auto;font-size:11.5px;white-space:pre-wrap;margin:0" class="muted">pilih "log" pada antrean</pre></div>
+  </div>
+</section>
+
+<section id="s-perangkat">
+  <div class="toolbar"><label>Lokasi <select id="catLoc"></select></label><label><input type="checkbox" id="catProp"> hanya perangkat usulan</label></div>
+  <div class="card scroll" id="catalog"></div>
+</section>
+</main>
+<script>
+const TABS=[["ringkasan","Ringkasan"],["gedung","Gedung live"],["learning","Proses learning"],["nyaman","Kenyamanan"],["ops","Operasional"],["whatif","What-if"],["eksperimen","Eksperimen ▶"],["perangkat","Perangkat"]];
+const PCOL={bms_schedule:"--bms",smart_rbc:"--rbc",mfmappo:"--marl",ippo:"--ippo",hive:"--hive",hive_dec:"--hivedec",hive_dec_nomsg:"--nomsg",hive_dec_isolated:"--iso"};
+const PNAME={bms_schedule:"BMS-Schedule (hari ini)",smart_rbc:"Smart-RBC",mfmappo:"MF-MAPPO",ippo:"IPPO",hive:"Hive (param. bersama)",hive_dec:"Hive terdesentralisasi",hive_dec_nomsg:"Hive dec tanpa pesan",hive_dec_isolated:"Hive dec terisolasi"};
+const SHORTP={bms_schedule:"BMS",smart_rbc:"RBC",mfmappo:"MF-MAPPO",ippo:"IPPO",hive:"Hive",hive_dec:"Hive-dec",hive_dec_nomsg:"Hive-nomsg",hive_dec_isolated:"Hive-iso"};
+const varOf=r=>r.replace(/_s\d+(_consensus)?$/,"");
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const colOf=p=>css(PCOL[p]||PCOL[varOf(p)]||"--accent");
+const fmt=(x,d=0)=>x==null||isNaN(x)?"–":Number(x).toLocaleString("id-ID",{maximumFractionDigits:d,minimumFractionDigits:d});
+const $=id=>document.getElementById(id);
+const rpx=x=>Math.abs(x)>=1e6?"Rp "+fmt(x/1e6,1)+" jt":"Rp "+fmt(x/1e3,0)+" rb";
+let LAB=null,EP=null,timer=null;
+
+// ---------------------------------------------------------------- nav
+$("nav").innerHTML=TABS.map(([k,l],i)=>`<button data-k="${k}" class="${i?"":"on"}">${l}</button>`).join("");
+function showTab(k){if(!TABS.some(t=>t[0]===k))k="ringkasan";document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+k));if(location.hash!=="#"+k)history.replaceState(null,"","#"+k);redraw();}
+$("nav").onclick=e=>{const k=e.target.dataset.k;if(k)showTab(k)};
+document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+(location.hash.slice(1)||"ringkasan")));
+
+// ---------------------------------------------------------------- tiny canvas charts
+function setup(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;const h=+c.getAttribute("height");c.width=r.width*d;c.height=h*d;c.style.height=h+"px";const x=c.getContext("2d");x.scale(d,d);return [x,r.width,h];}
+function lineChart(c,series,o={}){
+  if(!c.offsetParent)return;const [x,W,H]=setup(c);const m={l:52,r:12,t:10,b:26};
+  const all=series.flatMap(s=>s.y.filter(v=>v!=null&&isFinite(v)));if(!all.length)return;
+  const xs=series.flatMap(s=>s.x||s.y.map((_,i)=>i));let x0=o.x0??Math.min(...xs),x1=o.x1??Math.max(...xs);
+  let y0=o.y0??Math.min(...all),y1=o.y1??Math.max(...all);if(y1===y0){y1+=1;y0-=1}const pad=(y1-y0)*.06;if(o.y0==null)y0-=pad;if(o.y1==null)y1+=pad;
+  const X=v=>m.l+(v-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  x.font="11px system-ui";x.fillStyle=css("--muted");x.strokeStyle=css("--line");x.lineWidth=1;
+  (o.bands||[]).forEach(([a,b])=>{x.fillStyle=css("--wbp");x.fillRect(X(a),m.t,X(b)-X(a),H-m.t-m.b)});
+  x.fillStyle=css("--muted");
+  for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,yy=Y(v);x.beginPath();x.moveTo(m.l,yy);x.lineTo(W-m.r,yy);x.stroke();x.fillText(o.yfmt?o.yfmt(v):fmt(v,Math.abs(y1-y0)<5?1:0),4,yy+4);}
+  for(let i=0;i<=5;i++){const v=x0+(x1-x0)*i/5;x.fillText(o.xfmt?o.xfmt(v):fmt(v,1),X(v)-10,H-8);}
+  series.forEach(s=>{x.strokeStyle=s.color;x.lineWidth=s.w||1.8;x.setLineDash(s.dash||[]);x.beginPath();let st=false;
+    s.y.forEach((v,i)=>{if(v==null||!isFinite(v)){st=false;return}const xx=X(s.x?s.x[i]:i),yy=Y(v);st?x.lineTo(xx,yy):x.moveTo(xx,yy);st=true});x.stroke();x.setLineDash([]);});
+  if(o.cursor!=null){x.strokeStyle=css("--ink");x.globalAlpha=.5;x.beginPath();x.moveTo(X(o.cursor),m.t);x.lineTo(X(o.cursor),H-m.b);x.stroke();x.globalAlpha=1;}
+}
+function barChart(c,cats,groups,o={}){ // groups: [{name,color,vals:[...per cat]}], stacked if o.stack
+  if(!c.offsetParent)return;const [x,W,H]=setup(c);const m={l:56,r:10,t:8,b:44};
+  const tot=cats.map((_,i)=>o.stack?groups.reduce((a,g)=>a+Math.max(g.vals[i],0),0):Math.max(...groups.map(g=>g.vals[i])));
+  const ymax=Math.max(...tot)*1.08||1;const bw=(W-m.l-m.r)/cats.length;
+  x.font="11px system-ui";x.fillStyle=css("--muted");x.strokeStyle=css("--line");
+  for(let i=0;i<=4;i++){const v=ymax*i/4,yy=H-m.b-v/ymax*(H-m.t-m.b);x.beginPath();x.moveTo(m.l,yy);x.lineTo(W-m.r,yy);x.stroke();x.fillText(fmt(v,ymax<10?1:0),4,yy+4);}
+  cats.forEach((cn,i)=>{let base=0;const inner=o.stack?1:groups.length;groups.forEach((g,j)=>{const v=Math.max(g.vals[i],0),h=v/ymax*(H-m.t-m.b);
+      const bx=m.l+i*bw+bw*.15+(o.stack?0:j*(bw*.7/inner));const bwi=bw*.7/inner;x.fillStyle=g.color;x.fillRect(bx,H-m.b-base-h,bwi,h);if(o.stack)base+=h;});
+    x.fillStyle=css("--ink");x.save();x.translate(m.l+i*bw+bw/2,H-m.b+12);x.textAlign="center";x.fillText(cn,0,0);x.restore();});
+}
+const legend=(el,items)=>{$(el).innerHTML=items.map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("")};
+
+// ---------------------------------------------------------------- ringkasan
+function renderSummary(){
+  const K=LAB.kpi,pols=Object.keys(K);const base=K.bms_schedule||K[pols[0]];
+  const card=(p)=>{const k=K[p];const dc=(k.Cost_day-base.Cost_day)*30;const de=(k.kWh_day/base.kWh_day-1)*100;
+    return `<div class="card kpi"><h3 style="color:${colOf(p)}">${PNAME[p]||p}${k._seeds>1?` <span class="pill">${k._seeds} seed</span>`:""}</h3><div class="big">Rp ${fmt(k.Cost_day*30/1e6,0)} jt<span class="muted" style="font-size:13px">/bulan</span></div>
+    <div class="row"><span>vs hari ini</span><b class="${dc<0?"good":"bad"}">${dc<0?"−":"+"}Rp ${fmt(Math.abs(dc)/1e6,1)} jt/bln (${fmt(de,1)}% kWh)</b></div>
+    <div class="row"><span>Puncak</span><b>${fmt(k.Peak_kw)} kW</b></div>
+    <div class="row"><span>Tidak puas</span><b>${fmt(k.Dissat_pct,1)}% jam-orang</b></div>
+    <div class="row"><span>CO₂ &gt;1000 ppm</span><b>${fmt(k.IAQ_ph_day)} jam-orang/hari</b></div>
+    <div class="row"><span>Tunggu lift</span><b>${fmt(k.Wait_ph_day,1)} jam-orang/hari</b></div>
+    <div class="row"><span>AC menyala di unit kosong</span><b>${fmt(k.E_empty_ac_kwh_day)} kWh/hari</b></div>
+    <div class="row"><span>Total termoneter</span><b>Rp ${fmt(k.M_total/1e6,2)} jt/hari</b></div></div>`};
+  $("kpiCards").innerHTML=pols.map(card).join("")+`<div class="card"><h3>Apa yang dibandingkan?</h3><div class="muted">${LAB.meta.eval_note}</div></div>`;
+  const sub=[["E_ac_kw_un_kwh_day","AC unit","#2f6fde"],["E_ac_kw_pub_kwh_day","AC publik","#5aa9e6"],["E_light_kwh_day","Lampu","#f2c14e"],["E_fan_kwh_day","Fan/vent","#7d5fd3"],["E_ev_kwh_day","EV","#1d9a6c"],["E_pump_kwh_day","Pompa","#8a94a6"],["E_elev_kwh_day","Lift","#d1495b"]];
+  barChart($("cBreak"),pols.map(p=>SHORTP[p]||p),sub.map(([k,n,c])=>({name:n,color:c,vals:pols.map(p=>K[p][k])})),{stack:true});legend("lBreak",sub.map(([,n,c])=>[n,c]));
+  const mon=[["M_energy","Energi","#2f6fde"],["M_comfort","Kenyamanan","#d1495b"],["M_iaq","CO₂","#7d5fd3"],["M_visual","Cahaya","#f2c14e"],["M_override","Override","#e09f3e"],["M_wait","Lift","#1d9a6c"],["M_switch","Switch","#8a94a6"],["M_peak","Puncak","#000"]];
+  barChart($("cMon"),pols.map(p=>SHORTP[p]||p),mon.map(([k,n,c])=>({name:n,color:c,vals:pols.map(p=>(K[p][k]||0)/1e6)})),{stack:true});legend("lMon",mon.map(([,n,c])=>[n,c]));
+  const rows=[["Biaya listrik / hari (Rp)","Cost_day",0],["kWh / hari","kWh_day",0],["Puncak kW","Peak_kw",0],["Tidak puas (jam-orang/hari)","Dissat_ph_day",0],["Tidak puas (%)","Dissat_pct",1],["CO₂>1000 (jam-orang)","IAQ_ph_day",0],["Kurang cahaya (jam-orang)","Visual_ph_day",1],["Override / hari","Override_day",1],["Tunggu lift (jam-orang)","Wait_ph_day",1],["EV tak terpenuhi (kWh)","EV_unmet_kwh_day",1],["PV terbuang (kWh)","Curtailed_kwh_day",1],["Switch / hari","Switch_day",0],["Total termoneter (Rp/hari)","M_total",0]];
+  $("kpiTable").innerHTML=`<table><tr><th>KPI</th>${pols.map(p=>`<th style="color:${colOf(p)}">${PNAME[p]||p}</th>`).join("")}</tr>${rows.map(([n,k,d])=>`<tr><td>${n}</td>${pols.map(p=>`<td class="n">${fmt(K[p][k],d)}</td>`).join("")}</tr>`).join("")}</table>
+  <div class="note">${LAB.meta.ci_note||""}</div>`;
+}
+
+// ---------------------------------------------------------------- building cross-section
+const LAYERS={t_air:{lo:22,hi:31,unit:"°C",pal:t=>t<.5?mix([47,111,222],[235,240,235],t*2):mix([235,240,235],[209,73,91],(t-.5)*2)},
+  pd:{lo:0,hi:.6,unit:"",pal:t=>mix([235,240,235],[209,73,91],t)},people:{lo:0,hi:3,unit:"log(1+n)",log:true,pal:t=>mix([235,240,240],[125,95,211],t)},
+  light:{lo:0,hi:5,unit:"mode",pal:t=>mix([40,44,52],[255,214,90],t)},ac_on:{lo:0,hi:1,unit:"",pal:t=>t>.5?[47,111,222]:[200,205,212]},
+  co2:{lo:420,hi:1400,unit:"ppm",pal:t=>mix([235,240,235],[125,95,211],t)}};
+function mix(a,b,t){t=Math.max(0,Math.min(1,t));return a.map((v,i)=>Math.round(v+(b[i]-v)*t))}
+function cellRects(W){ // compute rects for layout cells
+  const L=LAB.layout,floors=[...new Set(L.map(z=>z.floor))].sort((a,b)=>b-a);const rowH=Math.max(9,Math.min(16,560/floors.length));
+  const H=floors.length*rowH+28;const rects=[];
+  floors.forEach((f,ri)=>{const zs=L.filter(z=>z.floor===f).sort((a,b)=>a.col-b.col);const tot=zs.reduce((a,z)=>a+z.w,0);let x=34;
+    zs.forEach(z=>{const w=(W-40)*z.w/tot;rects.push({z,x:x+1,y:18+ri*rowH,w:w-2,h:rowH-2});x+=w});});
+  return {rects,H,floors,rowH};
+}
+function drawPanel(c,pol,frame,layer){
+  const W=c.getBoundingClientRect().width;const {rects,H,floors,rowH}=cellRects(W);c.setAttribute("height",H);const [x]=setup(c);
+  const Ly=LAYERS[layer];const zv=EP.policies[pol].z[layer][frame];
+  x.font="10px system-ui";x.fillStyle=css("--muted");floors.forEach((f,ri)=>x.fillText(f<0?"B"+(-f):f===0?"GF":"L"+f,2,18+ri*rowH+rowH-4));
+  rects.forEach(r=>{let v=zv[r.z.i];if(v==null)return;if(Ly.log)v=Math.log1p(v);const t=(v-Ly.lo)/(Ly.hi-Ly.lo);const [R,G,B]=Ly.pal(t);x.fillStyle=`rgb(${R},${G},${B})`;x.fillRect(r.x,r.y,r.w,r.h);
+    if(r.w>34&&r.h>=12){x.fillStyle="rgba(0,0,0,.55)";x.fillText(r.z.short,r.x+3,r.y+r.h-3)}});
+  const s=EP.policies[pol].series;const st=frame*3;
+  x.fillStyle=css("--ink");x.font="600 12px system-ui";x.fillText(PNAME[pol]||pol,34,12);
+  x.font="11px system-ui";x.fillStyle=css("--muted");x.fillText(`${fmt(s.p_grid[st])} kW · Rp ${fmt(s.cost_cum[st]/1e6,2)} jt`,W-150,12);
+}
+function renderBuilding(){
+  if(!EP)return;const layer=$("layer").value,f=+$("time").value;
+  $("clock").textContent=String(Math.floor(f/4)).padStart(2,"0")+":"+String((f%4)*15).padStart(2,"0");
+  if(!$("panels").children.length)$("panels").innerHTML=Object.keys(EP.policies).map(p=>`<div class="card" style="padding:8px"><canvas data-p="${p}" height="300"></canvas></div>`).join("");
+  document.querySelectorAll("#panels canvas").forEach(c=>drawPanel(c,c.dataset.p,f,layer));
+  const Ly=LAYERS[layer];legend("layerLegend",[0,.25,.5,.75,1].map(t=>{const v=Ly.lo+t*(Ly.hi-Ly.lo);const [R,G,B]=Ly.pal(t);return [(Ly.log?fmt(Math.expm1(v),1):fmt(v,layer==="pd"?2:0))+" "+Ly.unit,`rgb(${R},${G},${B})`]}));
+  const pols=Object.keys(EP.policies);const hours=EP.policies[pols[0]].series.p_grid.map((_,i)=>i/12);const wbp=[[17,22]];
+  lineChart($("cGrid"),[...pols.map(p=>({x:hours,y:EP.policies[p].series.p_grid,color:colOf(p)})),{x:hours,y:EP.policies[pols[0]].series.pv,color:css("--good"),dash:[4,3],w:1.2},{x:hours,y:hours.map(()=>EP.contract_kw),color:css("--bad"),dash:[2,3],w:1}],{bands:wbp,cursor:f/4,x0:0,x1:24,xfmt:v=>fmt(v)+"h"});
+  legend("lGrid",[...pols.map(p=>[PNAME[p]||p,colOf(p)]),["PV",css("--good")],["Daya kontrak",css("--bad")]]);
+  lineChart($("cCost"),pols.map(p=>({x:hours,y:EP.policies[p].series.cost_cum.map(v=>v/1e6),color:colOf(p)})),{bands:wbp,cursor:f/4,x0:0,x1:24,y0:0,xfmt:v=>fmt(v)+"h"});
+  lineChart($("cSoc"),pols.flatMap(p=>[{x:hours,y:EP.policies[p].series.soc,color:colOf(p)},{x:hours,y:EP.policies[p].series.tank,color:colOf(p),dash:[5,3],w:1.2}]),{bands:wbp,cursor:f/4,x0:0,x1:24,y0:0,y1:100,xfmt:v=>fmt(v)+"h"});
+  legend("lSoc",[["garis = SoC BESS",css("--muted")],["putus-putus = tangki atas",css("--muted")]]);
+}
+$("layer").onchange=renderBuilding;$("time").oninput=renderBuilding;
+$("play").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("play").textContent="▶ Putar";return}
+  $("play").textContent="❚❚ Jeda";timer=setInterval(()=>{const t=$("time");t.value=(+t.value+1)%96;renderBuilding()},220)};
+
+// ---------------------------------------------------------------- learning
+function renderLearning(){
+  const R=LAB.learning,runs=Object.keys(R);if(!runs.length)return;const col=r=>colOf(varOf(r));
+  const mk=(key,sc=1)=>runs.map(r=>({x:R[r].steps,y:R[r][key].map(v=>v==null?null:v/sc),color:col(r),dash:r.endsWith("_s1")?[5,3]:r.endsWith("_s2")?[2,3]:[]}));
+  const ref=R[runs[0]];const xmax=Math.max(...runs.map(r=>Math.max(...R[r].steps)));
+  lineChart($("cLret"),[...mk("val_return",1e3),{x:[0,xmax],y:[ref.ref_return/1e3,ref.ref_return/1e3],color:css("--rbc"),dash:[6,4]}],{xfmt:v=>fmt(v)+"M"});
+  legend("lLret",[...runs.map(r=>[r,col(r)]),["Smart-RBC",css("--rbc")]]);
+  lineChart($("cLcost"),[...mk("val_cost",1e6),{x:[0,xmax],y:[ref.ref_cost/1e6,ref.ref_cost/1e6],color:css("--rbc"),dash:[6,4]}],{xfmt:v=>fmt(v)+"M"});
+  legend("lLcost",[...runs.map(r=>[r,col(r)]),["Smart-RBC",css("--rbc")]]);
+  lineChart($("cLdis"),mk("val_dissat"),{xfmt:v=>fmt(v)+"M"});
+  lineChart($("cLrew"),runs.map(r=>({x:R[r].train_steps,y:R[r].train_reward,color:col(r),w:1.2})),{xfmt:v=>fmt(v)+"M"});
+  $("learnNote").innerHTML=LAB.meta.learning_note;
+}
+
+// ---------------------------------------------------------------- comfort
+function renderComfort(){
+  const C=LAB.comfort;const cols=["#2f6fde","#1d9a6c","#d1495b","#7d5fd3"];const names=Object.keys(C.curves);
+  lineChart($("cComfort"),names.map((n,i)=>({x:C.ta,y:C.curves[n],color:cols[i%4]})),{y0:0,y1:1,xfmt:v=>fmt(v)+"°C",yfmt:v=>fmt(v,1)});
+  legend("lComfort",names.map((n,i)=>[n,cols[i%4]]));
+  const e=C.et1;if(!e)return;const r=(n,v,note="")=>`<tr><td>${n}</td><td class="n">${fmt(v.auc_dissat,3)}</td><td class="n">${fmt(v.mae_tsv,3)}</td><td class="n">${fmt(v.brier_dissat,3)}</td><td class="muted">${note}</td></tr>`;
+  $("et1").innerHTML=`<table><tr><th>Model</th><th>AUC tidak puas</th><th>MAE TSV</th><th>Brier</th><th></th></tr>
+   ${r("PMV/PPD (ISO 7730)",e.pmv_ppd,e.pmv_ppd.n+" vote")}${e.central_on_pmv_rows?r("ComfortNet (baris sama dgn PMV)",e.central_on_pmv_rows,"perbandingan adil"):""}
+   ${r("ComfortNet terpusat",e.central)}${r("ComfortNet FedAvg",e.fedavg,(e.fedavg.clients||"")+" gedung klien")}${r("Local-only",e.local_only)}</table>
+   <div class="note">Data: ASHRAE Global Thermal Comfort DB II v2.1 (109k vote, CC-BY-4.0). Split per gedung; uji = gedung yang tidak pernah dilihat. Kurva berbentuk U: di gedung ber-AC dengan T luar 28 °C, ketidakpuasan minimum di ±27,5 °C — penghuni tropis kedinginan bila AC terlalu dingin.</div>`;
+}
+
+// ---------------------------------------------------------------- ops
+function renderOps(){
+  const F=LAB.fdd;if(F&&F.et3){const c=F.et3.central,r=c.raw_argmax_rule;
+    $("et3").innerHTML=`<div class="big">${fmt(100*c.detection_rate)}%<span class="muted" style="font-size:13px"> kerusakan terdeteksi</span></div>
+    <div class="kpi"><div class="row"><span>Alarm palsu</span><b>${fmt(c.false_alarms_per_zone_day,3)} /zona-hari</b></div><div class="row"><span>Median delay</span><b>${fmt(c.delay_h_median,1)} jam</b></div>
+    <div class="row"><span>Diagnosis benar</span><b>${fmt(100*(c.diagnosis_acc||0))}%</b></div><div class="row"><span>Tanpa kalibrasi</span><b>${fmt(100*r.detection_rate)}% / ${fmt(r.false_alarms_per_zone_day,1)} alarm palsu</b></div>
+    <div class="row"><span>FedAvg antar gedung</span><b>${fmt(100*F.et3.fedavg.detection_rate)}% / ${fmt(F.et3.fedavg.false_alarms_per_zone_day,3)}</b></div></div>
+    <div class="note">Recall: ${Object.entries(c.recall).map(([k,v])=>k+" "+fmt(100*v)+"%").join(", ")}</div>`;}
+  if(F&&F.et4){const v=F.et4,op=v.et3_operating_point;$("et4").innerHTML=`<div class="big">${rpx(v.net_rp_per_year)}<span class="muted" style="font-size:13px">/tahun bersih (titik operasi optimal-nilai)</span></div>
+    <div class="kpi">${Object.entries(v.impact).map(([k,x])=>`<div class="row"><span>${k}: dampak/hari</span><b>${rpx(x.rp_per_fault_day_mean)}</b></div>`).join("")}
+    ${op?`<div class="row"><span>Aturan ET3 (≤0,1 alarm palsu) + kunjungan teknisi</span><b class="bad">${rpx(op.net_rp_per_year)}/thn</b></div>`:""}</div>
+    <div class="note">Dampak kerusakan diukur dengan simulasi berpasangan. Di sim ini dampaknya kecil (AC area publik oversized, zona transit), sehingga alarm palsu mudah menghapus nilai FDD; titik operasi optimal hanya membunyikan alarm yang sangat yakin (τ ${v.scenarios?v.scenarios.remote_check.tau:""}, ${v.scenarios?v.scenarios.remote_check.k*5/60:""} jam).</div>`;}
+  const R=LAB.robust;if(R&&R.et6){$("et6").innerHTML=`<div class="kpi">${Object.entries(R.et6).map(([k,v])=>`<div class="row"><span>${k}</span><b>${v.degradation_vs_nominal_pct>=0?"+":""}${fmt(v.degradation_vs_nominal_pct,1)}%</b></div>`).join("")}</div>
+    <div class="note">Degradasi total termoneter MF-MAPPO saat satu node edge mati 1 hari (agen di node itu memakai refleks lokal) atau 30% paket peta hilang.</div>`;}
+  const T=(F&&F.tickets)||[];$("tickets").innerHTML=T.length?T.map(t=>`<div class="ticket"><b>${t.when}</b><span>${t.zone}</span><span class="pill">${t.pred}</span><span class="${t.correct?"good":"bad"}">${t.truth}</span><span class="muted">conf ${fmt(t.conf,2)}</span></div>`).join(""):"<div class='muted'>–</div>";
+  const C=LAB.crowdcast;if(C&&C.example){const h=C.example.t;lineChart($("cCrowd"),[{x:h,y:C.example.actual,color:css("--ink"),w:1.2},{x:h,y:C.example.pred,color:css("--marl")},{x:h,y:C.example.habit,color:css("--rbc"),dash:[5,3]}],{xfmt:v=>fmt(v)+"h"});
+    legend("lCrowd",[["aktual",css("--ink")],["CrowdCast +30 mnt",css("--marl")],["habit per jam",css("--rbc")]]);}
+  if(C&&C.et5){$("et5").innerHTML=`<table style="margin-top:8px"><tr><th>Model</th><th>MAE +30</th><th>AUC terisi +30</th></tr>${Object.entries(C.et5).map(([k,v])=>`<tr><td>${k}</td><td class="n">${fmt(v.mae_30min,3)}</td><td class="n">${fmt(v.auc_occ_30min,3)}</td></tr>`).join("")}</table>`;}
+}
+
+// ---------------------------------------------------------------- what-if
+const HIST=[];
+$("wRun").onclick=async()=>{const q={policy:$("wPol").value,k_wbp:+$("wK").value,opt_in:+$("wOpt").value,pv_kwp:+$("wPv").value,bess_kwh:+$("wB").value,days:+$("wD").value};
+  $("wStat").textContent="menjalankan simulasi…";$("wRun").disabled=true;const t0=performance.now();
+  try{const r=await fetch("/api/whatif",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(q)});if(!r.ok)throw new Error(await r.text());const d=await r.json();
+    $("wStat").textContent=`selesai dalam ${fmt((performance.now()-t0)/1000,1)} s`;const k=d.kpi;
+    $("wKpi").innerHTML=[["Biaya listrik/hari","Rp "+fmt(k.Cost_day)],["kWh/hari",fmt(k.kWh_day)],["Puncak",fmt(k.Peak_kw)+" kW"],["Tidak puas",fmt(k.Dissat_pct,1)+"%"],["PV terbuang",fmt(k.Curtailed_kwh_day)+" kWh"],["Tunggu lift",fmt(k.Wait_ph_day,1)+" jam-orang"]].map(([a,b])=>`<div class="card"><div class="muted">${a}</div><div class="big" style="font-size:20px">${b}</div></div>`).join("");
+    const h=d.hourly.p_grid.map((_,i)=>i);lineChart($("cWhat"),[{x:h,y:d.hourly.p_grid,color:colOf(q.policy)},{x:h,y:d.hourly.pv,color:css("--good"),dash:[4,3]}],{xfmt:v=>fmt(v)+"h",bands:[...Array(q.days)].map((_,i)=>[24*i+17,24*i+22])});
+    legend("lWhat",[["daya grid",colOf(q.policy)],["PV",css("--good")]]);
+    HIST.unshift({...q,...k});$("wHist").innerHTML=`<table><tr><th>Policy</th><th>K</th><th>Opt-in</th><th>PV</th><th>BESS</th><th>Biaya/hari</th><th>kWh</th><th>Puncak</th><th>Tidak puas %</th></tr>${HIST.map(x=>`<tr><td>${PNAME[x.policy]||x.policy}</td><td>${x.k_wbp}</td><td>${x.opt_in}</td><td>${x.pv_kwp}</td><td>${x.bess_kwh}</td><td class="n">${fmt(x.Cost_day)}</td><td class="n">${fmt(x.kWh_day)}</td><td class="n">${fmt(x.Peak_kw)}</td><td class="n">${fmt(x.Dissat_pct,1)}</td></tr>`).join("")}</table>`;
+  }catch(e){$("wStat").textContent="gagal: "+e.message.slice(0,200)}finally{$("wRun").disabled=false}};
+
+// ---------------------------------------------------------------- catalog
+function renderCatalog(){const C=LAB.catalog;const locs=[...new Set(C.map(c=>c.loc))];
+  if(!$("catLoc").options.length)$("catLoc").innerHTML=`<option value="">Semua</option>`+locs.map(l=>`<option>${l}</option>`).join("");
+  const loc=$("catLoc").value,prop=$("catProp").checked;const rows=C.filter(c=>(!loc||c.loc===loc)&&(!prop||c.proposed));
+  $("catalog").innerHTML=`<table><tr><th>Lokasi</th><th>Perangkat</th><th>Fungsi di TowerSwarm</th><th>Protokol</th><th>Status</th></tr>${rows.map(c=>`<tr><td>${c.loc}</td><td><b>${c.device}</b></td><td>${c.role}</td><td>${c.proto}</td><td>${c.proposed?'<span class="pill" style="border-color:var(--warn);color:var(--warn)">usulan</span>':'<span class="pill">ada di pasar</span>'}</td></tr>`).join("")}</table>
+  <div class="note">Detail & sumber datasheet: docs/21. Tidak ada yang perlu dibeli — katalog ini menentukan sensor/aktuator yang dimodelkan di simulator.</div>`;}
+$("catLoc").onchange=renderCatalog;$("catProp").onchange=renderCatalog;
+
+// ---------------------------------------------------------------- boot
+
+// ---------------------------------------------------------------- experiments (job runner)
+let JOBS=null,jTimer=null,jLogSel=null;const JSEL=new Set();
+const api=(u,b)=>fetch(u,b?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}:{}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const dur=s=>s==null?"–":s<90?fmt(s)+" dtk":s<5400?fmt(s/60)+" mnt":fmt(s/3600,1)+" jam";
+const STC={queued:"var(--muted)",running:"var(--accent)",done:"var(--good)",failed:"var(--bad)",cancelled:"var(--muted)",interrupted:"var(--warn)"};
+const STN={queued:"antre",running:"berjalan",done:"selesai",failed:"gagal",cancelled:"dibatalkan",interrupted:"terputus"};
+function estimate(){if(!JOBS)return;const st=+$("jSteps").value,par=+$("jPar").value;let tr=0,po=0;
+  JOBS.templates.forEach(t=>{if(!JSEL.has(t.id))return;if(t.kind==="train")tr+=t.est_min_40m*st/40e6;else po+=t.est_min*($("jQuick").checked?.25:1)});
+  const m=tr/Math.max(1,par)*(par>1?1.35:1)+po;$("jEst").textContent=JSEL.size?`${JSEL.size} job · estimasi ±${dur(m*60)} (CPU ${JOBS.cpus} thread)`:"pilih job";}
+function renderJobCatalog(){
+  const T=JOBS.templates,vars=[...new Set(T.filter(t=>t.kind==="train").map(t=>t.variant))];
+  $("jMatrix").innerHTML=`<table><tr><th>Varian</th><th>Penjelasan</th><th>seed 0</th><th>seed 1</th><th>seed 2</th><th>±mnt/run (40 jt)</th></tr>${vars.map(v=>{const ts=T.filter(t=>t.variant===v);
+    return `<tr><td><b style="color:${colOf(v)}">${PNAME[v]||v}</b></td><td class="muted">${ts[0].desc}</td>${ts.map(t=>`<td><label><input type="checkbox" data-j="${t.id}" ${JSEL.has(t.id)?"checked":""}> ${t.done?'<span class="pill good">✓ ada</span>':""}</label></td>`).join("")}<td class="n">${ts[0].est_min_40m}</td></tr>`}).join("")}</table>`;
+  $("jPost").innerHTML=T.filter(t=>t.kind==="post").map(t=>`<label style="display:inline-block;margin:3px 14px 3px 0" title="${t.reason}"><input type="checkbox" data-j="${t.id}" ${JSEL.has(t.id)?"checked":""} ${t.available?"":"disabled"}> ${t.title} <span class="muted">±${t.est_min} mnt${t.available?"":" · "+t.reason}</span></label>`).join("");
+  document.querySelectorAll("#s-eksperimen input[data-j]").forEach(c=>c.onchange=()=>{c.checked?JSEL.add(c.dataset.j):JSEL.delete(c.dataset.j);estimate()});
+  $("jPresets").innerHTML=Object.entries(JOBS.presets).map(([k,p])=>`<button class="b" data-p="${k}" style="margin-right:6px;margin-bottom:4px">${p.title}</button>`).join("");
+  document.querySelectorAll("#jPresets button").forEach(b=>b.onclick=()=>{const p=JOBS.presets[b.dataset.p];JSEL.clear();
+    const avail=new Set(JOBS.templates.filter(t=>t.available).map(t=>t.id));p.jobs.forEach(j=>{if(avail.has(j))JSEL.add(j)});
+    $("jSteps").value=String(p.steps||40000000);$("jQuick").checked=!!p.steps;renderJobCatalog();estimate();});
+  estimate();
+}
+function limitPar(){const mx=JOBS.max_parallel||4,el=$("jPar");[...el.options].forEach(o=>{o.disabled=+o.value>mx;o.title=o.disabled?`RAM ${JOBS.ram_gib} GB cukup untuk ${mx} training paralel (±4 GB per run)`:""});if(+el.value>mx)el.value=String(mx)}
+function renderQueue(){
+  const Q=JOBS.queue;$("jMachine").innerHTML=`Server aktif · ${JOBS.cpus} CPU thread · antrean ${JOBS.paused?'<b class="bad">dijeda</b>':'<b class="good">aktif</b>'} · paralel ${JOBS.parallel} (maks ${JOBS.max_parallel} untuk RAM ${JOBS.ram_gib} GB)`;
+  if(!Q.length){$("jQueue").innerHTML="<div class='muted'>kosong — pilih job lalu tekan Start</div>";return}
+  $("jQueue").innerHTML=`<table><tr><th>Job</th><th>Status</th><th style="width:28%">Progres</th><th>Val vs Smart-RBC</th><th>Waktu</th><th></th></tr>${Q.map(j=>{
+    const pr=j.kind==="train"?(j.progress||0):(j.status==="done"?1:j.status==="running"?null:0);
+    const bar=pr==null?`<span class="muted">berjalan…</span>`:
+      `<div style="height:8px;border-radius:4px;background:var(--line)"><div style="height:8px;border-radius:4px;width:${100*pr}%;background:${STC[j.status]}"></div></div><span class="muted">${fmt(100*pr)}%${j.agent_steps?" · "+fmt(j.agent_steps/1e6,1)+" jt step":""}</span>`;
+    const val=j.val_return!=null?`<b class="${j.val_return>j.val_ref?"good":"bad"}">${fmt(j.val_return)} vs ${fmt(j.val_ref)}</b>`:"–";
+    const tm=j.status==="running"?`${dur(j.elapsed_s)}${j.eta_s?" · sisa ±"+dur(j.eta_s):""}`:j.status==="queued"?`est. ±${dur(j.est_min*60)}`:(j.ended&&j.started?dur(j.ended-j.started):"–");
+    return `<tr><td>${j.title}</td><td><span class="pill" style="color:${STC[j.status]};border-color:${STC[j.status]}">${STN[j.status]||j.status}</span></td><td>${bar}</td><td>${val}</td><td>${tm}</td>
+      <td><button class="b" data-log="${j.id}">log</button>${["queued","running"].includes(j.status)?` <button class="b" data-cancel="${j.id}">✕</button>`:""}</td></tr>`}).join("")}</table>`;
+  document.querySelectorAll("[data-log]").forEach(b=>b.onclick=()=>{jLogSel=b.dataset.log;loadLog()});
+  document.querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>api("/api/jobs/cancel",{id:b.dataset.cancel}).then(pollJobs));
+}
+function loadLog(){if(!jLogSel)return;api("/api/jobs/log?id="+encodeURIComponent(jLogSel)+"&tail=150").then(d=>{$("jLogId").textContent="· "+jLogSel;const el=$("jLog");el.textContent=d.log||"(belum ada output)";el.scrollTop=el.scrollHeight})}
+function renderJobCurves(C){const runs=Object.keys(C);if(!runs.length){legend("lJobs",[]);return}
+  const xmax=Math.max(...runs.map(r=>Math.max(...C[r].steps)));const ref=C[runs[0]].ref;
+  lineChart($("cJobs"),[...runs.map(r=>({x:C[r].steps,y:C[r].val_return.map(v=>v/1e3),color:colOf(varOf(r)),dash:r.endsWith("_s1")?[5,3]:r.endsWith("_s2")?[2,3]:[],w:1.5})),
+    {x:[0,xmax],y:[ref/1e3,ref/1e3],color:css("--rbc"),dash:[6,4]}],{xfmt:v=>fmt(v)+"M"});
+  legend("lJobs",[...[...new Set(runs.map(varOf))].map(v=>[PNAME[v]||v,colOf(v)]),["Smart-RBC",css("--rbc")],["garis / putus / titik = seed 0 / 1 / 2",css("--muted")]]);}
+function pollJobs(){return Promise.all([api("/api/jobs"),api("/api/jobs/curves")]).then(([j,c])=>{const first=!JOBS;JOBS=j;if(first){limitPar();renderJobCatalog()}renderQueue();renderJobCurves(c);
+    if(JOBS.queue.some(x=>x.status==="running")&&jLogSel)loadLog();})
+  .catch(()=>{$("jMachine").innerHTML='<b class="bad">Server lab tidak terhubung.</b> Jalankan <code>.\\hs.ps1 lab</code> lalu buka http://localhost:8090.'})}
+function startJobPolling(){pollJobs();clearInterval(jTimer);jTimer=setInterval(()=>{if($("s-eksperimen").classList.contains("on"))pollJobs()},4000)}
+$("jStart").onclick=()=>{if(!JSEL.size){$("jEst").textContent="pilih minimal satu job";return}
+  api("/api/jobs/submit",{jobs:[...JSEL],steps:+$("jSteps").value,parallel:+$("jPar").value,quick:$("jQuick").checked}).then(r=>{$("jEst").textContent=`${r.added.length} job masuk antrean`;JSEL.clear();JOBS=null;pollJobs()}).catch(e=>{$("jEst").textContent="gagal: "+e.message})};
+$("jPause").onclick=()=>api("/api/jobs/pause",{}).then(pollJobs);$("jResume").onclick=()=>api("/api/jobs/resume",{}).then(pollJobs);
+$("jCancel").onclick=()=>api("/api/jobs/cancel",{id:null}).then(pollJobs);$("jClear").onclick=()=>api("/api/jobs/clear",{}).then(pollJobs);
+$("jSteps").onchange=estimate;$("jPar").onchange=estimate;$("jQuick").onchange=estimate;
+function redraw(){if($("s-eksperimen").classList.contains("on"))startJobPolling();if(!LAB)return;renderSummary();renderBuilding();renderLearning();renderComfort();renderOps();renderCatalog();}
+addEventListener("resize",()=>{clearTimeout(window._rt);window._rt=setTimeout(redraw,150)});
+Promise.all([fetch("data/lab.json").then(r=>r.json()),fetch("data/episodes.json").then(r=>r.json())]).then(([a,b])=>{LAB=a;EP=b;
+  $("subtitle").textContent=`${a.meta.building} · ${a.meta.generated} · simulasi`;showTab(location.hash.slice(1)||"ringkasan");})
+ .catch(e=>{document.querySelector("main").innerHTML=`<div class="card">Data lab belum diekspor. Jalankan <code>python scripts/tower/export_lab.py</code>. (${e})</div>`});
+</script>
+</body>
+</html>

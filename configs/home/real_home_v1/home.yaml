@@ -1,0 +1,31 @@
+# Test house preset `real_home_v1` (docs/06 §5, docs/12 §2). Calibrated in Phase 5.
+name: real_home_v1
+city: jakarta
+p_cap_w: 1980          # 2200 VA contract × PF 0.9
+tariff: flat
+peers: {peer_a: 2.0, peer_b: 1.5, peer_c: 1.0}   # HRW capacity weights
+zones:
+  - {id: Z1, name: "Ruang tamu/keluarga", type: living,   area_m2: 20, height_m: 3.0,
+     windows: [{area_m2: 2.4, orient: W}, {area_m2: 1.2, orient: S}],
+     sensors: {pir: true, mmwave: true, temp: true, lux: true}, node: node-a}
+  - {id: Z2, name: "Kamar tidur",         type: bedroom,  area_m2: 12, height_m: 3.0,
+     windows: [{area_m2: 1.5, orient: E}],
+     sensors: {pir: false, mmwave: true, temp: true, lux: true}, node: node-b}
+  - {id: Z3, name: "Dapur",               type: kitchen,  area_m2: 8,  height_m: 2.8,
+     windows: [{area_m2: 0.9, orient: S}],
+     sensors: {pir: true, mmwave: false, temp: true, lux: true, door: true}, node: node-c}
+  - {id: Z4, name: "Lorong",              type: corridor, area_m2: 4,  height_m: 2.8,
+     windows: [],
+     sensors: {pir: true, mmwave: false, temp: false, lux: false}, node: node-c}
+  - {id: Z5, name: "Kamar mandi",         type: bathroom, area_m2: 4,  height_m: 2.8,
+     windows: [{area_m2: 0.4, orient: N}],
+     sensors: {}, node: null}
+adjacency:               # doors between zones
+  - [Z2, Z4]
+  - [Z4, Z1]
+  - [Z1, Z3]
+  - [Z4, Z5]
+  - [Z4, Z3]
+occupants:
+  - {persona: office}
+  - {persona: office}

@@ -1,0 +1,7 @@
+name: SC-06
+desc: Partisi jaringan 30 menit (peer C terisolasi)
+days: 2
+occupants: {personas: [office, office]}
+faults:
+  scheduled:
+    - {type: partition, start: "D1T19:00", duration_min: 30, groups: [0, 0, 1]}

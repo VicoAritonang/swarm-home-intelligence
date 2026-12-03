@@ -1,0 +1,5 @@
+name: SC-04
+desc: Pulang mendadak lebih awal
+days: 2
+occupants: {personas: [office, office]}
+early_return: {away_median_min: 300}

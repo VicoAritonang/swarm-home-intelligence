@@ -1,0 +1,5 @@
+name: SC-03
+desc: Gelombang panas (+3 °C)
+days: 2
+occupants: {personas: [office, wfh]}
+set: {t_out_offset: 3.0}
