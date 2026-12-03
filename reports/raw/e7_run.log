@@ -1,0 +1,103 @@
+windows train=251750 test=64734 features=105 classes=[0, 2, 3, 4, 5, 6, 7, 8, 9]
+params: 13354
+seed 0                central F1=0.711  bytes=0.0 MB
+seed 0             local_only F1=0.523  bytes=0.0 MB
+seed 0                 fedavg F1=0.687  bytes=16.0 MB
+seed 0         fedprox_mu0.01 F1=0.714  bytes=16.0 MB
+seed 0         fedavg_churn20 F1=0.620  bytes=12.3 MB
+seed 0            gossip_ring F1=0.657  bytes=16.0 MB
+seed 0          gossip_random F1=0.633  bytes=16.0 MB
+seed 0     gossip_random_int8 F1=0.672  bytes=4.0 MB
+seed 0  gossip_random_churn20 F1=0.621  bytes=12.8 MB
+seed 1                central F1=0.738  bytes=0.0 MB
+seed 1             local_only F1=0.542  bytes=0.0 MB
+seed 1                 fedavg F1=0.696  bytes=16.0 MB
+seed 1         fedprox_mu0.01 F1=0.660  bytes=16.0 MB
+seed 1         fedavg_churn20 F1=0.712  bytes=13.1 MB
+seed 1            gossip_ring F1=0.640  bytes=16.0 MB
+seed 1          gossip_random F1=0.675  bytes=16.0 MB
+seed 1     gossip_random_int8 F1=0.660  bytes=4.0 MB
+seed 1  gossip_random_churn20 F1=0.651  bytes=13.2 MB
+{
+ "central": {
+  "f1_mean": 0.7244,
+  "f1_sd": 0.0136,
+  "MB": 0.0,
+  "rounds_to_90pct_central": [
+   2,
+   1
+  ]
+ },
+ "local_only": {
+  "f1_mean": 0.5324,
+  "f1_sd": 0.0095,
+  "MB": 0.0,
+  "rounds_to_90pct_central": [
+   null,
+   null
+  ]
+ },
+ "fedavg": {
+  "f1_mean": 0.6913,
+  "f1_sd": 0.0042,
+  "MB": 16.02,
+  "rounds_to_90pct_central": [
+   12,
+   10
+  ]
+ },
+ "fedprox_mu0.01": {
+  "f1_mean": 0.6872,
+  "f1_sd": 0.0269,
+  "MB": 16.02,
+  "rounds_to_90pct_central": [
+   16,
+   14
+  ]
+ },
+ "fedavg_churn20": {
+  "f1_mean": 0.6662,
+  "f1_sd": 0.0461,
+  "MB": 12.71,
+  "rounds_to_90pct_central": [
+   16,
+   10
+  ]
+ },
+ "gossip_ring": {
+  "f1_mean": 0.6487,
+  "f1_sd": 0.0088,
+  "MB": 16.02,
+  "rounds_to_90pct_central": [
+   13,
+   null
+  ]
+ },
+ "gossip_random": {
+  "f1_mean": 0.6541,
+  "f1_sd": 0.0207,
+  "MB": 16.02,
+  "rounds_to_90pct_central": [
+   18,
+   21
+  ]
+ },
+ "gossip_random_int8": {
+  "f1_mean": 0.6662,
+  "f1_sd": 0.0059,
+  "MB": 4.02,
+  "rounds_to_90pct_central": [
+   17,
+   25
+  ]
+ },
+ "gossip_random_churn20": {
+  "f1_mean": 0.6363,
+  "f1_sd": 0.015,
+  "MB": 13.03,
+  "rounds_to_90pct_central": [
+   24,
+   24
+  ]
+ }
+}

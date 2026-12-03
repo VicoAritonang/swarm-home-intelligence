@@ -1,0 +1,120 @@
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc01_failover --scenario sc01 --houses 32 --set arch=0
+                  rbc_ha    13.9s  E_kwh_day=12.095  Cost_day=17473.078  Peak_w=1899.970  TDH_day=6.367  VDH_day=20.803  Override_day=8.297  Switch_day=116.078  Shield_pct=77.420  Anticipation_pct=13.079  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.171
+          mappo_wsw02_s2    15.4s  E_kwh_day=9.324  Cost_day=13470.422  Peak_w=1769.752  TDH_day=8.712  VDH_day=21.743  Override_day=11.750  Switch_day=160.312  Shield_pct=0.000  Anticipation_pct=15.111  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1285700798034668}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc01_nofailover --scenario sc01 --houses 32 --set arch=1
+                  rbc_ha    13.8s  E_kwh_day=12.095  Cost_day=17473.078  Peak_w=1899.970  TDH_day=6.367  VDH_day=20.803  Override_day=8.297  Switch_day=116.078  Shield_pct=77.420  Anticipation_pct=13.079  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.171
+          mappo_wsw02_s2    15.9s  E_kwh_day=9.324  Cost_day=13470.422  Peak_w=1769.752  TDH_day=8.712  VDH_day=21.743  Override_day=11.750  Switch_day=160.312  Shield_pct=0.000  Anticipation_pct=15.111  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1285700798034668}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc01_central --scenario sc01 --houses 32 --set arch=2
+                  rbc_ha    13.5s  E_kwh_day=12.095  Cost_day=17473.078  Peak_w=1899.970  TDH_day=6.367  VDH_day=20.803  Override_day=8.297  Switch_day=116.078  Shield_pct=77.420  Anticipation_pct=13.079  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.171
+          mappo_wsw02_s2    15.5s  E_kwh_day=9.344  Cost_day=13499.085  Peak_w=1771.302  TDH_day=8.705  VDH_day=21.743  Override_day=11.734  Switch_day=158.641  Shield_pct=0.000  Anticipation_pct=15.026  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1323045492172241}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc05_failover --scenario sc05 --houses 32 --set arch=0
+                  rbc_ha    14.2s  E_kwh_day=12.095  Cost_day=17473.078  Peak_w=1899.970  TDH_day=6.367  VDH_day=20.803  Override_day=8.297  Switch_day=116.078  Shield_pct=77.420  Anticipation_pct=13.079  Bytes_house_min=8233.422  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.171
+          mappo_wsw02_s2    17.2s  E_kwh_day=9.324  Cost_day=13470.422  Peak_w=1769.752  TDH_day=8.712  VDH_day=21.743  Override_day=11.750  Switch_day=160.312  Shield_pct=0.000  Anticipation_pct=15.111  Bytes_house_min=8233.422  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1285700798034668}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc05_nofailover --scenario sc05 --houses 32 --set arch=1
+                  rbc_ha    15.4s  E_kwh_day=12.095  Cost_day=17473.078  Peak_w=1899.970  TDH_day=6.367  VDH_day=20.803  Override_day=8.297  Switch_day=116.078  Shield_pct=77.420  Anticipation_pct=13.079  Bytes_house_min=8233.422  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.171
+          mappo_wsw02_s2    18.3s  E_kwh_day=9.324  Cost_day=13470.422  Peak_w=1769.752  TDH_day=8.712  VDH_day=21.743  Override_day=11.750  Switch_day=160.312  Shield_pct=0.000  Anticipation_pct=15.111  Bytes_house_min=8233.422  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1285700798034668}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc05_central --scenario sc05 --houses 32 --set arch=2
+                  rbc_ha    16.4s  E_kwh_day=12.095  Cost_day=17473.078  Peak_w=1899.970  TDH_day=6.367  VDH_day=20.803  Override_day=8.297  Switch_day=116.078  Shield_pct=77.420  Anticipation_pct=13.079  Bytes_house_min=8233.422  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.171
+          mappo_wsw02_s2    18.0s  E_kwh_day=9.344  Cost_day=13499.085  Peak_w=1771.302  TDH_day=8.705  VDH_day=21.743  Override_day=11.734  Switch_day=158.641  Shield_pct=0.000  Anticipation_pct=15.026  Bytes_house_min=8233.422  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1323045492172241}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc05a_failover --scenario sc05a --houses 32 --set arch=0
+                  rbc_ha    13.7s  E_kwh_day=12.095  Cost_day=17473.078  Peak_w=1899.970  TDH_day=6.367  VDH_day=20.803  Override_day=8.297  Switch_day=116.078  Shield_pct=77.420  Anticipation_pct=13.079  Bytes_house_min=8233.641  Active_pct=100.000  Failovers=8.000  PresenceMAE=0.171
+          mappo_wsw02_s2    15.7s  E_kwh_day=9.324  Cost_day=13470.494  Peak_w=1769.875  TDH_day=8.712  VDH_day=21.743  Override_day=11.734  Switch_day=160.266  Shield_pct=0.000  Anticipation_pct=15.111  Bytes_house_min=8233.641  Active_pct=100.000  Failovers=8.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.128811240196228}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc05a_nofailover --scenario sc05a --houses 32 --set arch=1
+                  rbc_ha    14.6s  E_kwh_day=12.077  Cost_day=17447.154  Peak_w=1898.124  TDH_day=6.407  VDH_day=20.867  Override_day=8.453  Switch_day=109.875  Shield_pct=77.694  Anticipation_pct=13.391  Bytes_house_min=8139.503  Active_pct=96.666  Failovers=0.000  PresenceMAE=0.171
+          mappo_wsw02_s2    20.6s  E_kwh_day=9.377  Cost_day=13547.233  Peak_w=1772.315  TDH_day=8.659  VDH_day=21.797  Override_day=11.469  Switch_day=158.531  Shield_pct=0.000  Anticipation_pct=15.268  Bytes_house_min=8139.503  Active_pct=96.666  Failovers=0.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1256940364837646}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc05a_central --scenario sc05a --houses 32 --set arch=2
+                  rbc_ha    13.8s  E_kwh_day=12.078  Cost_day=17449.645  Peak_w=1898.632  TDH_day=6.407  VDH_day=20.891  Override_day=8.422  Switch_day=109.703  Shield_pct=77.497  Anticipation_pct=13.391  Bytes_house_min=8115.969  Active_pct=95.833  Failovers=0.000  PresenceMAE=0.171
+          mappo_wsw02_s2    15.3s  E_kwh_day=9.347  Cost_day=13504.034  Peak_w=1779.947  TDH_day=8.607  VDH_day=21.859  Override_day=11.469  Switch_day=154.219  Shield_pct=0.000  Anticipation_pct=15.314  Bytes_house_min=8115.969  Active_pct=95.833  Failovers=0.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1266818046569824}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc06_failover --scenario sc06 --houses 32 --set arch=0
+                  rbc_ha    13.7s  E_kwh_day=12.095  Cost_day=17473.078  Peak_w=1899.970  TDH_day=6.367  VDH_day=20.803  Override_day=8.297  Switch_day=116.078  Shield_pct=77.420  Anticipation_pct=13.079  Bytes_house_min=8410.031  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.171
+          mappo_wsw02_s2    15.6s  E_kwh_day=9.367  Cost_day=13532.271  Peak_w=1784.184  TDH_day=8.679  VDH_day=21.701  Override_day=11.562  Switch_day=160.594  Shield_pct=0.000  Anticipation_pct=15.038  Bytes_house_min=8410.031  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1193679571151733}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc06_nofailover --scenario sc06 --houses 32 --set arch=1
+                  rbc_ha    13.9s  E_kwh_day=12.095  Cost_day=17473.078  Peak_w=1899.970  TDH_day=6.367  VDH_day=20.803  Override_day=8.297  Switch_day=116.078  Shield_pct=77.420  Anticipation_pct=13.079  Bytes_house_min=8410.031  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.171
+          mappo_wsw02_s2    15.5s  E_kwh_day=9.367  Cost_day=13532.271  Peak_w=1784.184  TDH_day=8.679  VDH_day=21.701  Override_day=11.562  Switch_day=160.594  Shield_pct=0.000  Anticipation_pct=15.038  Bytes_house_min=8410.031  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1193679571151733}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc06_central --scenario sc06 --houses 32 --set arch=2
+                  rbc_ha    13.8s  E_kwh_day=12.095  Cost_day=17473.078  Peak_w=1899.970  TDH_day=6.367  VDH_day=20.803  Override_day=8.297  Switch_day=116.078  Shield_pct=77.420  Anticipation_pct=13.079  Bytes_house_min=8410.031  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.171
+          mappo_wsw02_s2    15.3s  E_kwh_day=9.344  Cost_day=13499.085  Peak_w=1771.302  TDH_day=8.705  VDH_day=21.743  Override_day=11.734  Switch_day=158.641  Shield_pct=0.000  Anticipation_pct=15.026  Bytes_house_min=8410.031  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.204
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1323045492172241}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc07_failover --scenario sc07 --houses 32 --set arch=0
+                  rbc_ha    13.9s  E_kwh_day=15.669  Cost_day=22636.633  Peak_w=1926.447  TDH_day=5.905  VDH_day=28.319  Override_day=13.453  Switch_day=128.656  Shield_pct=80.001  Anticipation_pct=11.431  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.220
+          mappo_wsw02_s2    15.2s  E_kwh_day=11.716  Cost_day=16925.848  Peak_w=1797.128  TDH_day=11.141  VDH_day=27.662  Override_day=24.922  Switch_day=209.031  Shield_pct=0.000  Anticipation_pct=13.447  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.2278952598571777}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc07_nofailover --scenario sc07 --houses 32 --set arch=1
+                  rbc_ha    13.6s  E_kwh_day=15.669  Cost_day=22636.633  Peak_w=1926.447  TDH_day=5.905  VDH_day=28.319  Override_day=13.453  Switch_day=128.656  Shield_pct=80.001  Anticipation_pct=11.431  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.220
+          mappo_wsw02_s2    15.4s  E_kwh_day=11.716  Cost_day=16925.848  Peak_w=1797.128  TDH_day=11.141  VDH_day=27.662  Override_day=24.922  Switch_day=209.031  Shield_pct=0.000  Anticipation_pct=13.447  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.2278952598571777}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag sc07_central --scenario sc07 --houses 32 --set arch=2
+                  rbc_ha    14.0s  E_kwh_day=15.669  Cost_day=22636.633  Peak_w=1926.447  TDH_day=5.905  VDH_day=28.319  Override_day=13.453  Switch_day=128.656  Shield_pct=80.001  Anticipation_pct=11.431  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.220
+          mappo_wsw02_s2    15.3s  E_kwh_day=11.623  Cost_day=16792.080  Peak_w=1801.151  TDH_day=11.300  VDH_day=27.682  Override_day=25.281  Switch_day=205.297  Shield_pct=0.000  Anticipation_pct=13.108  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.2363241910934448}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag loss0 --houses 32 --days 2 --set p_loss=0.0
+                  rbc_ha    14.0s  E_kwh_day=11.711  Cost_day=17668.078  Peak_w=1836.933  TDH_day=8.882  VDH_day=31.000  Override_day=12.594  Switch_day=134.516  Shield_pct=81.914  Anticipation_pct=23.544  Bytes_house_min=7530.825  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.235
+          mappo_wsw02_s2    15.4s  E_kwh_day=10.086  Cost_day=15051.391  Peak_w=1729.455  TDH_day=9.605  VDH_day=32.906  Override_day=16.250  Switch_day=190.984  Shield_pct=0.000  Anticipation_pct=23.892  Bytes_house_min=7530.825  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.129927635192871}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag loss5 --houses 32 --days 2 --set p_loss=0.05
+                  rbc_ha    13.4s  E_kwh_day=11.719  Cost_day=17679.191  Peak_w=1835.993  TDH_day=8.887  VDH_day=31.017  Override_day=12.641  Switch_day=133.875  Shield_pct=81.978  Anticipation_pct=23.452  Bytes_house_min=7154.712  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.235
+          mappo_wsw02_s2    15.1s  E_kwh_day=9.997  Cost_day=14932.125  Peak_w=1729.456  TDH_day=9.605  VDH_day=32.944  Override_day=16.438  Switch_day=193.766  Shield_pct=0.000  Anticipation_pct=23.754  Bytes_house_min=7154.712  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1377205848693848}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag loss15 --houses 32 --days 2 --set p_loss=0.15
+                  rbc_ha    13.3s  E_kwh_day=11.718  Cost_day=17676.387  Peak_w=1838.786  TDH_day=8.890  VDH_day=30.957  Override_day=12.812  Switch_day=131.125  Shield_pct=82.405  Anticipation_pct=23.404  Bytes_house_min=6401.840  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.235
+          mappo_wsw02_s2    15.5s  E_kwh_day=10.048  Cost_day=15004.056  Peak_w=1728.998  TDH_day=9.693  VDH_day=32.821  Override_day=16.641  Switch_day=200.234  Shield_pct=0.000  Anticipation_pct=23.562  Bytes_house_min=6401.840  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1390454769134521}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag loss30 --houses 32 --days 2 --set p_loss=0.3
+                  rbc_ha    13.5s  E_kwh_day=11.707  Cost_day=17659.979  Peak_w=1839.720  TDH_day=8.907  VDH_day=30.710  Override_day=12.938  Switch_day=125.688  Shield_pct=82.751  Anticipation_pct=23.275  Bytes_house_min=5270.025  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.235
+          mappo_wsw02_s2    15.4s  E_kwh_day=10.037  Cost_day=14999.809  Peak_w=1731.477  TDH_day=9.560  VDH_day=32.947  Override_day=16.719  Switch_day=201.000  Shield_pct=0.000  Anticipation_pct=23.356  Bytes_house_min=5270.025  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1201854944229126}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag dropout0 --houses 32 --days 2 --set sensor_dropout_p=0.0
+                  rbc_ha    13.4s  E_kwh_day=11.714  Cost_day=17672.816  Peak_w=1837.400  TDH_day=8.887  VDH_day=31.007  Override_day=12.625  Switch_day=134.328  Shield_pct=81.914  Anticipation_pct=23.452  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.235
+          mappo_wsw02_s2    15.1s  E_kwh_day=10.059  Cost_day=15016.836  Peak_w=1729.715  TDH_day=9.554  VDH_day=32.933  Override_day=16.406  Switch_day=192.234  Shield_pct=0.000  Anticipation_pct=23.852  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.133544683456421}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag dropout1 --houses 32 --days 2 --set sensor_dropout_p=0.01
+                  rbc_ha    13.8s  E_kwh_day=11.712  Cost_day=17669.258  Peak_w=1836.931  TDH_day=8.887  VDH_day=31.007  Override_day=12.625  Switch_day=134.328  Shield_pct=81.913  Anticipation_pct=23.452  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.235
+          mappo_wsw02_s2    15.4s  E_kwh_day=10.059  Cost_day=15016.770  Peak_w=1729.715  TDH_day=9.554  VDH_day=32.933  Override_day=16.406  Switch_day=192.312  Shield_pct=0.000  Anticipation_pct=23.852  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1335393190383911}
+>> --eid e8 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag dropout5 --houses 32 --days 2 --set sensor_dropout_p=0.05
+                  rbc_ha    13.8s  E_kwh_day=11.711  Cost_day=17667.289  Peak_w=1835.487  TDH_day=8.885  VDH_day=31.007  Override_day=12.625  Switch_day=134.328  Shield_pct=81.913  Anticipation_pct=23.452  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.235
+          mappo_wsw02_s2    15.1s  E_kwh_day=10.054  Cost_day=15003.563  Peak_w=1727.455  TDH_day=9.557  VDH_day=32.929  Override_day=16.359  Switch_day=192.625  Shield_pct=0.000  Anticipation_pct=23.880  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.131473422050476}
+>> --eid e5 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag map0 --houses 32 --days 2 --set map_mode=0
+                  rbc_ha    14.0s  E_kwh_day=11.712  Cost_day=17669.258  Peak_w=1836.931  TDH_day=8.887  VDH_day=31.007  Override_day=12.625  Switch_day=134.328  Shield_pct=81.913  Anticipation_pct=23.452  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.235
+          mappo_wsw02_s2    15.4s  E_kwh_day=10.255  Cost_day=15313.558  Peak_w=1724.043  TDH_day=10.020  VDH_day=32.960  Override_day=15.312  Switch_day=158.094  Shield_pct=0.000  Anticipation_pct=24.574  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.244
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1465229988098145}
+>> --eid e5 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag map1 --houses 32 --days 2 --set map_mode=1
+                  rbc_ha    13.5s  E_kwh_day=11.712  Cost_day=17669.258  Peak_w=1836.931  TDH_day=8.887  VDH_day=31.007  Override_day=12.625  Switch_day=134.328  Shield_pct=81.913  Anticipation_pct=23.452  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.235
+          mappo_wsw02_s2    15.3s  E_kwh_day=10.068  Cost_day=15041.344  Peak_w=1727.681  TDH_day=9.613  VDH_day=32.960  Override_day=16.344  Switch_day=192.219  Shield_pct=0.000  Anticipation_pct=24.142  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1363024711608887}
+>> --eid e5 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag map2 --houses 32 --days 2 --set map_mode=2
+                  rbc_ha    13.5s  E_kwh_day=11.712  Cost_day=17669.258  Peak_w=1836.931  TDH_day=8.887  VDH_day=31.007  Override_day=12.625  Switch_day=134.328  Shield_pct=81.913  Anticipation_pct=23.452  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.235
+          mappo_wsw02_s2    15.2s  E_kwh_day=10.059  Cost_day=15016.770  Peak_w=1729.715  TDH_day=9.554  VDH_day=32.933  Override_day=16.406  Switch_day=192.312  Shield_pct=0.000  Anticipation_pct=23.852  Bytes_house_min=7381.440  Active_pct=100.000  Failovers=0.656  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.1335393190383911}
+>> --eid e9 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag hl30 --scenario sc07 --houses 32 --set map_mode=2 map_half_life_s=30
+                  rbc_ha    13.8s  E_kwh_day=15.669  Cost_day=22636.633  Peak_w=1926.447  TDH_day=5.905  VDH_day=28.319  Override_day=13.453  Switch_day=128.656  Shield_pct=80.001  Anticipation_pct=11.431  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.220
+          mappo_wsw02_s2    15.5s  E_kwh_day=11.714  Cost_day=16922.971  Peak_w=1797.121  TDH_day=11.284  VDH_day=27.678  Override_day=24.828  Switch_day=206.422  Shield_pct=0.000  Anticipation_pct=13.226  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.2294468879699707}
+>> --eid e9 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag hl120 --scenario sc07 --houses 32 --set map_mode=2 map_half_life_s=120
+                  rbc_ha    13.8s  E_kwh_day=15.669  Cost_day=22636.633  Peak_w=1926.447  TDH_day=5.905  VDH_day=28.319  Override_day=13.453  Switch_day=128.656  Shield_pct=80.001  Anticipation_pct=11.431  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.220
+          mappo_wsw02_s2    15.8s  E_kwh_day=11.612  Cost_day=16775.324  Peak_w=1784.350  TDH_day=11.221  VDH_day=27.670  Override_day=24.797  Switch_day=210.234  Shield_pct=0.000  Anticipation_pct=13.184  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.2240362167358398}
+>> --eid e9 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag hl300 --scenario sc07 --houses 32 --set map_mode=2 map_half_life_s=300
+                  rbc_ha    14.1s  E_kwh_day=15.669  Cost_day=22636.633  Peak_w=1926.447  TDH_day=5.905  VDH_day=28.319  Override_day=13.453  Switch_day=128.656  Shield_pct=80.001  Anticipation_pct=11.431  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.220
+          mappo_wsw02_s2    15.7s  E_kwh_day=11.716  Cost_day=16925.848  Peak_w=1797.128  TDH_day=11.141  VDH_day=27.662  Override_day=24.922  Switch_day=209.031  Shield_pct=0.000  Anticipation_pct=13.447  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.2278952598571777}
+>> --eid e9 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag hl900 --scenario sc07 --houses 32 --set map_mode=2 map_half_life_s=900
+                  rbc_ha    13.7s  E_kwh_day=15.669  Cost_day=22636.633  Peak_w=1926.447  TDH_day=5.905  VDH_day=28.319  Override_day=13.453  Switch_day=128.656  Shield_pct=80.001  Anticipation_pct=11.431  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.220
+          mappo_wsw02_s2    15.0s  E_kwh_day=11.766  Cost_day=16999.096  Peak_w=1810.569  TDH_day=11.053  VDH_day=27.681  Override_day=24.391  Switch_day=208.969  Shield_pct=0.000  Anticipation_pct=13.445  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.2211482524871826}
+>> --eid e9 --policies rbc_ha ckpt:reports/raw/train_long/mappo_wsw02_s2/checkpoint.npz --tag hl1800 --scenario sc07 --houses 32 --set map_mode=2 map_half_life_s=1800
+                  rbc_ha    13.5s  E_kwh_day=15.669  Cost_day=22636.633  Peak_w=1926.447  TDH_day=5.905  VDH_day=28.319  Override_day=13.453  Switch_day=128.656  Shield_pct=80.001  Anticipation_pct=11.431  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.220
+          mappo_wsw02_s2    16.0s  E_kwh_day=11.750  Cost_day=16975.305  Peak_w=1810.569  TDH_day=11.090  VDH_day=27.681  Override_day=24.484  Switch_day=209.031  Shield_pct=0.000  Anticipation_pct=13.417  Bytes_house_min=8468.797  Active_pct=100.000  Failovers=0.000  PresenceMAE=0.245
+{"rbc_ha": 1.0, "mappo_wsw02_s2": 1.2254115343093872}

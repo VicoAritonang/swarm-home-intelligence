@@ -1,0 +1,90 @@
+{
+ "none": {
+  "override_per_day_mean": [
+   17.95,
+   18.05,
+   17.6,
+   17.8,
+   17.65,
+   17.05,
+   17.65,
+   17.3,
+   17.9,
+   18.2,
+   18.55,
+   17.3,
+   17.15,
+   17.25
+  ],
+  "week1": 17.679,
+  "week2": 17.664,
+  "reduction_week2_vs_week1_pct": 0.1,
+  "reduction_vs_none_week2_pct": 0.0
+ },
+ "ema": {
+  "override_per_day_mean": [
+   6.65,
+   2.1,
+   2.6,
+   2.1,
+   1.95,
+   1.5,
+   2.8,
+   1.4,
+   2.35,
+   2.0,
+   1.55,
+   1.95,
+   1.95,
+   2.15
+  ],
+  "week1": 2.814,
+  "week2": 1.907,
+  "reduction_week2_vs_week1_pct": 32.2,
+  "reduction_vs_none_week2_pct": 89.2
+ },
+ "linucb": {
+  "override_per_day_mean": [
+   10.1,
+   3.3,
+   3.3,
+   2.75,
+   2.95,
+   2.45,
+   2.85,
+   1.45,
+   2.6,
+   2.65,
+   1.9,
+   2.35,
+   1.85,
+   1.8
+  ],
+  "week1": 3.957,
+  "week2": 2.086,
+  "reduction_week2_vs_week1_pct": 47.3,
+  "reduction_vs_none_week2_pct": 88.2
+ },
+ "thompson": {
+  "override_per_day_mean": [
+   10.3,
+   4.85,
+   4.6,
+   3.7,
+   3.6,
+   5.55,
+   4.3,
+   2.75,
+   3.25,
+   2.9,
+   3.15,
+   2.65,
+   2.65,
+   3.2
+  ],
+  "week1": 5.271,
+  "week2": 2.936,
+  "reduction_week2_vs_week1_pct": 44.3,
+  "reduction_vs_none_week2_pct": 83.4
+ }
+}

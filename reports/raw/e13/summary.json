@@ -1,0 +1,35 @@
+{
+ "teacher": {
+  "params": 96522,
+  "f1": 0.743
+ },
+ "student_ce": {
+  "params": 13354,
+  "f1_fp32": 0.6917,
+  "f1_int8": 0.7087,
+  "int8_drop_pts": -1.71,
+  "flash_bytes_int8": 13912,
+  "arena_bytes_int8": 630,
+  "host_int8_us_per_inference": 17.0,
+  "gate_ram_200KB": true,
+  "gate_int8_drop_le_2pts": true
+ },
+ "student_kd": {
+  "params": 13354,
+  "f1_fp32": 0.7428,
+  "f1_int8": 0.7272,
+  "int8_drop_pts": 1.56,
+  "flash_bytes_int8": 13912,
+  "arena_bytes_int8": 630,
+  "host_int8_us_per_inference": 15.82,
+  "gate_ram_200KB": true,
+  "gate_int8_drop_le_2pts": true,
+  "gap_to_teacher_pts": 0.02
+ },
+ "not_measured": [
+  "ESP32-S3 latency (gate \u2264 50 ms)",
+  "energy/inference (INA219)",
+  "flash writes/day",
+  "TFLM op-compat check"
+ ]
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "houses": 16,
+  "steps": 256,
+  "house_steps_per_s": 22070,
+  "agent_steps_per_s": 107592,
+  "backend": "cpu"
+ },
+ {
+  "houses": 64,
+  "steps": 256,
+  "house_steps_per_s": 21174,
+  "agent_steps_per_s": 98262,
+  "backend": "cpu"
+ }
+]

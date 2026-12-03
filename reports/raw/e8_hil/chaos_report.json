@@ -1,0 +1,96 @@
+{
+ "ts": "2026-11-19T00:54:00",
+ "baseline": {
+  "peer_c": [
+   "energy",
+   "room:Z3"
+  ],
+  "peer_b": [],
+  "peer_a": [
+   "room:Z1",
+   "room:Z2",
+   "room:Z4",
+   "room:Z5"
+  ]
+ },
+ "kill": [
+  {
+   "peer": "peer_b",
+   "agents": [],
+   "takeover_s": {},
+   "failover_s_max": null,
+   "kill_ts": 1795024441.0805137
+  },
+  {
+   "peer": "peer_a",
+   "agents": [
+    "room:Z1",
+    "room:Z2",
+    "room:Z4",
+    "room:Z5"
+   ],
+   "takeover_s": {
+    "room:Z5": 3.87,
+    "room:Z4": 3.87,
+    "room:Z2": 3.87,
+    "room:Z1": 3.87
+   },
+   "failover_s_max": 3.87,
+   "kill_ts": 1795024508.8313382
+  },
+  {
+   "peer": "peer_c",
+   "agents": [
+    "energy",
+    "room:Z3"
+   ],
+   "takeover_s": {
+    "room:Z3": 4.8,
+    "energy": 4.8
+   },
+   "failover_s_max": 4.8,
+   "kill_ts": 1795024548.774624
+  }
+ ],
+ "netem_30pct_peer_c": {
+  "peer_c": true,
+  "peer_b": true,
+  "peer_a": true
+ },
+ "partition": {
+  "peer": "peer_c",
+  "partition_s": 30,
+  "rejoin_s": 3.04,
+  "start": 1795024619.827596
+ },
+ "all_peers_down_nodes": {
+  "node-c": {
+   "alive": true,
+   "events": 260,
+   "fallback": true
+  },
+  "node-a": {
+   "alive": true,
+   "events": 130,
+   "fallback": true
+  },
+  "node-b": {
+   "alive": true,
+   "events": 128,
+   "fallback": true
+  }
+ },
+ "after_recovery": {
+  "peer_c": [
+   "energy",
+   "room:Z3"
+  ],
+  "peer_b": [],
+  "peer_a": [
+   "room:Z1",
+   "room:Z2",
+   "room:Z4",
+   "room:Z5"
+  ]
+ }
+}

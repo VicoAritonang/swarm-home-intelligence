@@ -1,0 +1,74 @@
+{
+ "hil": {
+  "sim_minutes": 1465,
+  "E_kwh_day": 13.195511262798634,
+  "TDH_day": 1.5223699658703072,
+  "VDH_day": 40.67611740614334,
+  "Override_day": 7.863481228668942,
+  "LAN_cmds_day": 124.83276450511944,
+  "IR_frames_lost": 1.0,
+  "Peak15_w": 1919.8434,
+  "shadow_agreement_pct": 95.5,
+  "shadow_would_be_shielded": 0
+ },
+ "pure_sim_same_policy": {
+  "E_kwh_day": 10.955382347106934,
+  "TDH_day": 0.6206046342849731,
+  "VDH_day": 21.233455657958984,
+  "Override_day": 19.658702850341797
+ },
+ "peers": {
+  "peer_a": {
+   "tuya_p50_ms": 488.93100150053215,
+   "tuya_p99_ms": 2401.1878588516993,
+   "minutes_late": 172,
+   "failovers": 0,
+   "commands": 122,
+   "cmd_fail": 0,
+   "retries": 0,
+   "zenoh_bytes": 7850467,
+   "policy": "0.2.0",
+   "mode": "shadow",
+   "shadow_slots": 11610,
+   "shadow_agree": 11021,
+   "shadow_would_shield": 0,
+   "overrides_detected": 9,
+   "shield_interventions": 426
+  },
+  "peer_b": {
+   "tuya_p50_ms": null,
+   "tuya_p99_ms": null,
+   "minutes_late": 2,
+   "failovers": 12,
+   "commands": 0,
+   "cmd_fail": 0,
+   "retries": 0,
+   "zenoh_bytes": 13216944,
+   "policy": "0.2.0",
+   "mode": "shadow",
+   "shadow_slots": 0,
+   "shadow_agree": 0,
+   "shadow_would_shield": 0,
+   "overrides_detected": 0,
+   "shield_interventions": 0
+  },
+  "peer_c": {
+   "tuya_p50_ms": 500.4791999999725,
+   "tuya_p99_ms": 787.3841241496848,
+   "minutes_late": 2,
+   "failovers": 0,
+   "commands": 6,
+   "cmd_fail": 0,
+   "retries": 0,
+   "zenoh_bytes": 13246273,
+   "policy": "0.2.0",
+   "mode": "shadow",
+   "shadow_slots": 1464,
+   "shadow_agree": 1461,
+   "shadow_would_shield": 0,
+   "overrides_detected": 4,
+   "shield_interventions": 72
+  }
+ },
+ "note": "single stochastic HIL session vs single sim run; differences include real network latency, Tuya command loss/retries, IR loss, peer scheduling jitter."
+}

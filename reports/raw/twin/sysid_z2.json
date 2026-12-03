@@ -1,0 +1,25 @@
+{
+ "zone": "Z2",
+ "fit": {
+  "cost": 1683.5869234695115,
+  "nfev": 11,
+  "success": true
+ },
+ "params": {
+  "log_ca": 11.4219,
+  "log_cm": 16.0673,
+  "log_ua_am": 5.6717,
+  "log_ua_ao": 4.4702,
+  "k_sol": 0.0,
+  "q0": -42.9799,
+  "cop_eff": 1.5742,
+  "q_person": 278.6903
+ },
+ "rmse_1h_train": 0.442,
+ "rmse_6h_train": 0.433,
+ "rmse_1h_holdout": 0.521,
+ "rmse_6h_holdout": 0.506,
+ "gate_rmse_c": 0.7,
+ "note": "logs are sensor-level (\u03c3=0.2 \u00b0C noise, quantised) from HomeSwarm-Sim",
+ "gate_passed": true
+}

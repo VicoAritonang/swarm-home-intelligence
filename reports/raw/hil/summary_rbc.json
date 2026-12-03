@@ -1,0 +1,54 @@
+{
+ "hil": {
+  "sim_minutes": 1910,
+  "E_kwh_day": 11.73011937172775,
+  "TDH_day": 1.1646659685863874,
+  "VDH_day": 29.36084607329843,
+  "Override_day": 9.801047120418849,
+  "LAN_cmds_day": 118.36649214659687,
+  "IR_frames_lost": 1.0,
+  "Peak15_w": 1921.8359
+ },
+ "pure_sim_same_policy": {
+  "E_kwh_day": 10.439191818237305,
+  "TDH_day": 0.47601357102394104,
+  "VDH_day": 19.93124008178711,
+  "Override_day": 15.078535079956055
+ },
+ "peers": {
+  "peer_a": {
+   "tuya_p50_ms": 440.8329475008941,
+   "tuya_p99_ms": 2541.761545030112,
+   "minutes_late": 218,
+   "failovers": 0,
+   "commands": 150,
+   "cmd_fail": 0,
+   "retries": 0,
+   "zenoh_bytes": 10307232,
+   "policy": "rbc_ha"
+  },
+  "peer_b": {
+   "tuya_p50_ms": null,
+   "tuya_p99_ms": null,
+   "minutes_late": 0,
+   "failovers": 8,
+   "commands": 0,
+   "cmd_fail": 0,
+   "retries": 0,
+   "zenoh_bytes": 17401117,
+   "policy": "rbc_ha"
+  },
+  "peer_c": {
+   "tuya_p50_ms": 398.125080499085,
+   "tuya_p99_ms": 606.4204621405406,
+   "minutes_late": 0,
+   "failovers": 0,
+   "commands": 8,
+   "cmd_fail": 0,
+   "retries": 0,
+   "zenoh_bytes": 17432418,
+   "policy": "rbc_ha"
+  }
+ },
+ "note": "single stochastic HIL session vs single sim run; differences include real network latency, Tuya command loss/retries, IR loss, peer scheduling jitter."
+}
