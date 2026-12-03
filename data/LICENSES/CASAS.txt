@@ -1,0 +1,4 @@
+CASAS Smart Home dataset — CASAS Smart Home dataset (aruba, cairo, milan, tulum) - free living, motion, door, temperature, activity labels
+Source: https://zenodo.org/records/17180309
+License: cc-by-4.0
+Cite: D. Cook et al., CASAS: A Smart Home in a Box, IEEE Computer 2013.

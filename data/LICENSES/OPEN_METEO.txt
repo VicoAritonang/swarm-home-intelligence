@@ -1,0 +1,1 @@
+Weather data by Open-Meteo.com (ERA5 reanalysis, Copernicus C3S). CC BY 4.0. https://open-meteo.com/en/license

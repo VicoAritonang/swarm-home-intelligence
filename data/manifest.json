@@ -1,0 +1,83 @@
+{
+  "weather/bandung_2023": {
+    "file": "data/weather/bandung_2023.csv",
+    "sha256": "3ceb36b679082cecfe4443f00a6a7a835b30c2aca8e3974c4565d46daf4c3f78",
+    "bytes": 271089,
+    "downloaded": "2026-11-18",
+    "source": "open-meteo archive (ERA5)",
+    "license": "CC-BY 4.0 (Open-Meteo)"
+  },
+  "weather/denpasar_2022": {
+    "file": "data/weather/denpasar_2022.csv",
+    "sha256": "150ed8ff55123e0b1c6a640b0f087caf92b8e11c28242f7b8de45055e191714b",
+    "bytes": 271070,
+    "downloaded": "2026-11-18",
+    "source": "open-meteo archive (ERA5)",
+    "license": "CC-BY 4.0 (Open-Meteo)"
+  },
+  "weather/denpasar_2023": {
+    "file": "data/weather/denpasar_2023.csv",
+    "sha256": "f761759d08a05b740909790af2247885105a53aba45076cedad489d55f84bcfa",
+    "bytes": 271173,
+    "downloaded": "2026-11-18",
+    "source": "open-meteo archive (ERA5)",
+    "license": "CC-BY 4.0 (Open-Meteo)"
+  },
+  "weather/jakarta_2021": {
+    "file": "data/weather/jakarta_2021.csv",
+    "sha256": "01a8389669c4fae9726273745913bc0ab51dd2463dfba45189d2cc07b5ccc7eb",
+    "bytes": 270886,
+    "downloaded": "2026-11-18",
+    "source": "open-meteo archive (ERA5)",
+    "license": "CC-BY 4.0 (Open-Meteo)"
+  },
+  "weather/jakarta_2022": {
+    "file": "data/weather/jakarta_2022.csv",
+    "sha256": "eb5eeed071fd6b3a69496e4742a017cf66d2184a76029de21e9fb0b1ccbf7adb",
+    "bytes": 270922,
+    "downloaded": "2026-11-18",
+    "source": "open-meteo archive (ERA5)",
+    "license": "CC-BY 4.0 (Open-Meteo)"
+  },
+  "weather/jakarta_2023": {
+    "file": "data/weather/jakarta_2023.csv",
+    "sha256": "77cdb52a8e634f2331ad27f56aee938b389ebc93ed15ec7a93c406e2070a253f",
+    "bytes": 270990,
+    "downloaded": "2026-11-18",
+    "source": "open-meteo archive (ERA5)",
+    "license": "CC-BY 4.0 (Open-Meteo)"
+  },
+  "weather/surabaya_2021": {
+    "file": "data/weather/surabaya_2021.csv",
+    "sha256": "670bf0148988b73e9da20a8aabc1dfa9b5ad0bd90ec598da3f960ee606b55bcd",
+    "bytes": 271042,
+    "downloaded": "2026-11-18",
+    "source": "open-meteo archive (ERA5)",
+    "license": "CC-BY 4.0 (Open-Meteo)"
+  },
+  "weather/surabaya_2022": {
+    "file": "data/weather/surabaya_2022.csv",
+    "sha256": "0936fa0d4f4f06d9fb109f2165cf85ecf5a09018e64242d9d71738be07596313",
+    "bytes": 271022,
+    "downloaded": "2026-11-18",
+    "source": "open-meteo archive (ERA5)",
+    "license": "CC-BY 4.0 (Open-Meteo)"
+  },
+  "weather/surabaya_2023": {
+    "file": "data/weather/surabaya_2023.csv",
+    "sha256": "3c9e04c097cb89c3d3e2a60a79353ed4a2aaa8348fc84c5536ff30c7ae9d55fd",
+    "bytes": 271140,
+    "downloaded": "2026-11-18",
+    "source": "open-meteo archive (ERA5)",
+    "license": "CC-BY 4.0 (Open-Meteo)"
+  },
+  "casas/new_labeled_data.zip": {
+    "file": "data/raw/casas/new_labeled_data.zip",
+    "sha256": "c7d97c44b2c121739f318fb37a8714e100eed88b7eab9dad753113478fd36296",
+    "bytes": 33021523,
+    "downloaded": "2026-11-18",
+    "source": "zenodo:17180309",
+    "license": "cc-by-4.0",
+    "md5_ok": true
+  }
+}

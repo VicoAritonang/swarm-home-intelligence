@@ -1,0 +1,49 @@
+{
+ "source": "CASAS aruba",
+ "intervals": 10416,
+ "blend": {
+  "office": 0.25,
+  "wfh": 0.5,
+  "student": 0.25,
+  "elderly": 0.7,
+  "family_kid": 0.25
+ },
+ "durations": {
+  "sleep": {
+   "n": 395,
+   "median_min": 258.7
+  },
+  "toilet": {
+   "n": 154,
+   "median_min": 2.6
+  },
+  "idle_other": {
+   "n": 4192,
+   "median_min": 6.4
+  },
+  "cook": {
+   "n": 1523,
+   "median_min": 5.8
+  },
+  "relax_tv": {
+   "n": 2573,
+   "median_min": 25.3
+  },
+  "eat": {
+   "n": 238,
+   "median_min": 6.9
+  },
+  "enter_leave": {
+   "n": 789,
+   "median_min": 1.0
+  },
+  "away": {
+   "n": 388,
+   "median_min": 109.1
+  },
+  "work_study": {
+   "n": 164,
+   "median_min": 9.4
+  }
+ }
+}
