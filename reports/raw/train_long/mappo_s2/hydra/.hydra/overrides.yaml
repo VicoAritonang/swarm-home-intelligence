@@ -1,0 +1,5 @@
+- agent=mappo
+- seed=2
+- budget.total_agent_steps=24000000
+- out_dir=reports/raw/train_long/mappo_s2
+- eval.every=50

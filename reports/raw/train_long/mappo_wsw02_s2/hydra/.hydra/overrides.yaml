@@ -1,0 +1,6 @@
+- agent=mappo
+- seed=2
+- budget.total_agent_steps=24000000
+- out_dir=reports/raw/train_long/mappo_wsw02_s2
+- eval.every=50
+- +house_overrides.reward_w=[1.0,0.5,1.0,0.2,2.0,0.5]
